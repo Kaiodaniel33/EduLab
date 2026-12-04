@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0099E5">
+  <title>EduLab Agenda • Colégio Estadual Ivone Soares Castanharo</title>
+  <style>
+    :root {
+      --sky: #0099E5;
+      --sky-d: #007AB8;
+      --navy: #1B2E4B;
+      --navy-deep: #0F1E36;
+      --bg: #F2F5F9;
+      --card: #FFFFFF;
+      --line: #DFE5ED;
+      --mut: #5F6F85;
+      --ok: #047857;
+      --ok-bg: #ECFDF5;
+      --bad: #BE123C;
+      --bad-bg: #FFF1F2;
+      --warn: #92400E;
+      --warn-bg: #FFFBEB;
+      --info-bg: #E8F5FD;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--navy);
+      font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; transition: all 0.16s ease; }
+    :focus-visible { outline: 3px solid #7DD3FC; outline-offset: 2px; }
+    .loading { padding: 48px 16px; text-align: center; }
+
+    /* Shell Principal */
+    .shell { max-width: 1120px; margin: 0 auto; padding: 0 12px 96px; }
+    header {
+      background: linear-gradient(155deg, var(--sky) 0%, #0B7EC8 45%, #163A63 100%);
+      color: #fff;
+      border-radius: 0 0 26px 26px;
+      margin: 0 -12px 16px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 8px 24px rgba(15, 30, 54, 0.12);
+    }
+    header .top { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    header h1 { font-size: 1.4rem; letter-spacing: -0.02em; }
+    header p { opacity: 0.92; font-size: 0.85rem; margin-top: 2px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .school-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #fff;
+      padding: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .school-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .site-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--mut);
+      padding: 20px 12px 10px;
+      font-weight: 600;
+    }
+
+    /* Navegação Responsiva */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 6px;
+      box-shadow: 0 -4px 16px rgba(15, 30, 54, 0.06);
+    }
+    nav button {
+      flex: 1;
+      border: 0;
+      background: none;
+      padding: 9px 4px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mut);
+      position: relative;
+    }
+    nav button[aria-current=page] { background: var(--info-bg); color: var(--sky-d); }
+    .badge {
+      display: inline-block;
+      min-width: 18px;
+      margin-left: 4px;
+      padding: 0 5px;
+      border-radius: 9px;
+      background: #F59E0B;
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    @media (min-width: 800px) {
+      nav {
+        position: static;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        margin-bottom: 16px;
+        box-shadow: none;
+      }
+      header { margin: 14px 0 16px; border-radius: 26px; padding: 22px 24px; }
+      .shell { padding-bottom: 36px; }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03);
+    }
+    .card h2 { font-size: 1.08rem; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .between { justify-content: space-between; }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .muted { color: var(--mut); font-size: 0.84rem; }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: #FAFCFF;
+    }
+    .stat b { display: block; font-size: 1.7rem; line-height: 1.1; margin-bottom: 4px; color: var(--navy); }
+    .stat.ok b { color: var(--ok); }
+    .stat.sky b { color: var(--sky-d); }
+    .stat.bad b { color: var(--bad); }
+
+    /* Botões */
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 700;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--sky); background: #F8FCFF; }
+    .btn.primary { background: var(--sky-d); border-color: var(--sky-d); color: #fff; }
+    .btn.primary:hover { background: var(--sky); }
+    .btn.danger { color: var(--bad); border-color: #FECDD3; background: #FFF8F9; }
+    .btn.danger:hover { background: var(--bad-bg); }
+    .btn.ghost { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+    .btn.ghost:hover { background: rgba(255, 255, 255, 0.26); }
+    .btn.small { padding: 4px 10px; min-height: 32px; font-size: 0.8rem; border-radius: 10px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Inputs */
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--mut); margin-bottom: 10px; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 4px;
+      color: var(--navy);
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: none; }
+    input[type=checkbox], input[type=radio] { width: auto; margin: 0 6px 0 0; }
+    .row > input, .row > select { width: auto; margin: 0; }
+    .row label { margin: 0; }
+
+    /* Tags & Células da Grade */
+    .tag { display: inline-block; border-radius: 8px; padding: 2px 8px; font-size: 0.73rem; font-weight: 700; background: #EEF2F7; }
+    .tag.ok { background: var(--ok-bg); color: var(--ok); }
+    .tag.bad { background: var(--bad-bg); color: var(--bad); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn); }
+    .tag.info { background: var(--info-bg); color: var(--sky-d); }
+
+    .slot { display: grid; grid-template-columns: 64px 1fr; gap: 12px; margin-bottom: 16px; }
+    .slot time { font-weight: 800; text-align: right; font-size: 0.92rem; }
+    .slot time small { display: block; font-weight: 600; color: var(--mut); font-size: 0.75rem; }
+    .cells { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); }
+    .cell {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px;
+      background: #fff;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .cell.free { border: 1.5px solid #A7F3D0; background: #F4FBF8; }
+    .cell.mine { border: 2px solid var(--sky); background: var(--info-bg); }
+    .cell.off { background: #F8FAFC; color: var(--mut); }
+
+    /* Seletor de Dias */
+    .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0; }
+    .days button { border: 0; background: none; border-radius: 14px; padding: 8px 0; font-weight: 800; }
+    .days button:hover { background: #F1F5F9; }
+    .days button small { display: block; font-weight: 600; color: var(--mut); font-size: 0.74rem; }
+    .days button[aria-pressed=true] { background: var(--navy); color: #fff; }
+    .days button[aria-pressed=true] small { color: #BAE6FD; }
+
+    /* Tabelas e Listas */
+    .table { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.75rem; text-transform: uppercase; color: var(--mut); }
+    .item { border-bottom: 1px solid var(--line); padding: 11px 0; overflow-wrap: anywhere; }
+    .item:last-child { border: 0; }
+
+    /* Diálogos */
+    dialog {
+      border: 0;
+      border-radius: 22px;
+      padding: 0;
+      width: min(540px, calc(100vw - 20px));
+      max-height: 92vh;
+      color: var(--navy);
+      box-shadow: 0 24px 48px rgba(15, 30, 54, 0.25);
+    }
+    dialog::backdrop { background: rgba(15, 30, 54, 0.65); backdrop-filter: blur(2px); }
+    dialog form { padding: 20px; }
+    dialog h2 { margin-bottom: 14px; font-size: 1.15rem; }
+    .alert { background: var(--warn-bg); color: var(--warn); border: 1px solid #FDE68A; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.86rem; }
+    .alert:empty { display: none; }
+
+    /* Toasts */
+    #toasts { position: fixed; top: 12px; right: 12px; left: 12px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
+    .toast { background: var(--navy); color: #fff; padding: 10px 14px; border-radius: 12px; max-width: 440px; box-shadow: 0 8px 24px #0003; font-weight: 600; font-size: 0.88rem; overflow-wrap: anywhere; }
+    dialog .toast { margin-bottom: 10px; box-shadow: none; }
+    .toast.ok { background: var(--ok); }
+    .toast.bad { background: var(--bad); }
+
+    /* Login */
+    .login { max-width: 480px; padding-top: 32px; }
+    .login-hero {
+      background: linear-gradient(145deg, var(--navy-deep), var(--navy) 55%, var(--sky-d));
+      color: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(15, 30, 54, 0.16);
+    }
+    .login-hero h1 { font-size: 1.6rem; margin-top: 4px; }
+    .login-hero p { color: #CBD5E1; font-size: 0.9rem; margin-top: 8px; }
+    fieldset { border: 0; padding: 0; margin: 14px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    legend { font-weight: 700; margin-bottom: 6px; font-size: 0.85rem; }
+    .choice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 6px;
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .choice:has(:checked) { border-color: var(--sky); background: var(--info-bg); }
+    .google-btn {
+      width: 100%;
+      background: #fff;
+      color: #1F2937;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(15, 30, 54, 0.06);
+    }
+    .google-btn:hover { background: #F8FAFC; border-color: var(--sky); }
+
+    /* Impressão */
+    @media print {
+      nav, header, .no-print, #toasts { display: none !important; }
+      body { background: #fff; }
+      .card { break-inside: auto; border-color: #999; box-shadow: none; }
+      tr { break-inside: avoid; }
+      .print { display: block !important; }
+    }
+    .print { display: none; }
+  </style>
+</head>
+<body>
+  <div id="app"><p class="loading">Carregando EduLab Agenda…</p></div>
+  <div id="toasts" aria-live="polite"></div>
+  <dialog id="dialog"></dialog>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURAÇÃO DO PROJETO FIREBASE E COLÉGIO
+    // =========================================================================
+    window.EDULAB_CONFIG = {
+      firebase: {
+        apiKey: "AIzaSyA2RS1laO79vH6iIBVhoZLK0z68NZ0W5UI",
+        authDomain: "agenda-escola-79cb9.firebaseapp.com",
+        projectId: "agenda-escola-79cb9",
+        storageBucket: "agenda-escola-79cb9.firebasestorage.app",
+        messagingSenderId: "477014325152",
+        appId: "1:477014325152:web:a44fbae7ad579e84f2d6c5",
+        measurementId: "G-82GNMEB45L"
+      },
+      adminEmail: "kaio.souza.costa@escola.pr.gov.br",
+      defaultSchoolName: "Colégio Estadual Ivone Soares Castanharo"
+    };
+
+    // =========================================================================
+    // 2. REGRAS DE NEGÓCIO PURAS
+    // =========================================================================
+    (function () {
+      'use strict';
+      const pad = n => String(n).padStart(2, '0');
+      const toISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const today = () => toISO(new Date());
+      const addDays = (s, n) => { const d = parseISO(s); d.setDate(d.getDate() + n); return toISO(d); };
+      const formatBR = s => (s ? s.split('-').reverse().join('/') : '');
+      const nowHM = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+      const weekStart = s => addDays(s, -parseISO(s).getDay());
+
+      const esc = v => String(v ?? '').replace(/[&<>"']/g,
+        c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const bookingId = (date, slotId, spaceId) => `${date}_${slotId}_${spaceId}`;
+
+      const EQUIPMENT = {
+        computadores: 'Computadores',
+        tablets: 'Tablets',
+        monitores: 'Monitores',
+        teclados: 'Teclados',
+        mouses: 'Mouses',
+        fones: 'Fones',
+        outro: 'Outro (projetor, cabo, controle...)'
+      };
+
+      function available(space, damages, type) {
+        const broken = damages
+          .filter(d => d.spaceId === space.id && d.type === type && d.status !== 'Resolvido')
+          .reduce((t, d) => t + (Number(d.qty) || 1), 0);
+        return Math.max(0, (Number(space.inventory?.[type]) || 0) - broken);
+      }
+
+      function bookingProblem({ date, slot, space, bookings, settings, isAdmin, now }) {
+        const hoje = now?.date || today();
+        const hora = now?.time || nowHM();
+        if (!date) return 'Informe a data.';
+        if (!space) return 'Escolha um espaço.';
+        if (!slot) return 'Escolha um horário.';
+        if (space.blocked) return `${space.name} está interditado${space.blockReason ? ': ' + space.blockReason : '.'}`;
+        if (date < hoje || (date === hoje && slot.end <= hora)) return 'Esse horário já passou.';
+        const dow = parseISO(date).getDay();
+        if (dow === 0 || (dow === 6 && !settings.saturday)) return 'Não há aula nesse dia da semana.';
+        const holiday = (settings.holidays || []).find(h => h.date === date);
+        if (holiday) return `Dia sem aula: ${holiday.name}.`;
+        if (!isAdmin && date > addDays(hoje, settings.maxAdvanceDays)) {
+          return `Só é possível reservar com até ${settings.maxAdvanceDays} dias de antecedência.`;
+        }
+        const taken = bookings.find(b => b.id === bookingId(date, slot.id, space.id));
+        if (taken) return `${space.name} já está reservado para ${taken.teacherName} (${taken.className}).`;
+        return null;
+      }
+
+      function toCSV(rows) {
+        const cell = v => {
+          let s = String(v ?? '');
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
+        return '\uFEFF' + rows.map(r => r.map(cell).join(';')).join('\r\n');
+      }
+
+      const DEFAULT_SETTINGS = {
+        schoolName: window.EDULAB_CONFIG.defaultSchoolName,
+        saturday: false,
+        maxAdvanceDays: 60,
+        slots: [
+          { id: 'm1', start: '07:00', end: '07:50', label: '1ª aula' },
+          { id: 'm2', start: '07:50', end: '08:40', label: '2ª aula' },
+          { id: 'm3', start: '08:40', end: '09:30', label: '3ª aula' },
+          { id: 'm4', start: '09:50', end: '10:40', label: '4ª aula' },
+          { id: 'm5', start: '10:40', end: '11:30', label: '5ª aula' },
+          { id: 't1', start: '13:30', end: '14:20', label: '1ª da tarde' },
+          { id: 't2', start: '14:20', end: '15:10', label: '2ª da tarde' }
+        ],
+        subjects: [
+          'Arte', 'Biologia / Ciências', 'Educação Física', 'Filosofia', 'Física',
+          'Geografia', 'História', 'Língua Inglesa', 'Língua Portuguesa',
+          'Matemática', 'Projeto de Vida', 'Química', 'Sociologia'
+        ],
+        holidays: []
+      };
+
+      const inv = (computadores, tablets, monitores, teclados, mouses, fones) =>
+        ({ computadores, tablets, monitores, teclados, mouses, fones });
+
+      const DEFAULT_SPACES = [
+        { id: 'lab1', name: 'Laboratório 1', category: 'Informática', mobile: false, blocked: false, inventory: inv(30, 0, 30, 30, 30, 25) },
+        { id: 'lab2', name: 'Laboratório 2', category: 'Ciências e Robótica', mobile: false, blocked: false, inventory: inv(20, 5, 20, 20, 20, 15) },
+        { id: 'lab3', name: 'Laboratório 3', category: 'Multimídia e Idiomas', mobile: false, blocked: false, inventory: inv(25, 0, 25, 25, 25, 30) },
+        { id: 'video', name: 'Sala de Vídeo', category: 'Projetor e auditório', mobile: false, blocked: false, inventory: inv(2, 0, 2, 2, 2, 4) },
+        { id: 'tablets', name: 'Carrinho de Tablets', category: 'Kit móvel para sala de aula', mobile: true, blocked: false, inventory: inv(0, 35, 0, 10, 10, 35) }
+      ];
+
+      function roleOf(user, adminEmail) {
+        if ((user.email || '').toLowerCase() === adminEmail.toLowerCase()) return 'admin';
+        return user.role === 'admin' ? 'pendente' : user.role;
+      }
+
+      function isEscolaEmail(email) {
+        const clean = (email || '').trim().toLowerCase();
+        return /^[^\s@]+@escola(\.[a-z0-9-]+)+$/.test(clean);
+      }
+
+      function formatNameFromEmail(email) {
+        const local = (email || '').split('@')[0] || 'Professor';
+        return local
+          .split(/[._-]+/)
+          .filter(Boolean)
+          .map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+          .join(' ');
+      }
+
+      function loginProblem(email, choice, adminEmail) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Digite um e-mail válido.';
+        if (!isEscolaEmail(email)) return 'Acesso permitido somente com e-mail institucional (@escola).';
+        const isAdminEmail = email === adminEmail.toLowerCase();
+        if (choice === 'admin' && !isAdminEmail) return 'Este e-mail não é o do administrador.';
+        if (choice === 'professor' && isAdminEmail) return 'Este e-mail é o do administrador. Escolha "Administrador".';
+        return null;
+      }
+
+      window.Core = {
+        roleOf, isEscolaEmail, formatNameFromEmail, loginProblem, toISO, parseISO, today, addDays, formatBR, nowHM,
+        weekStart, esc, bookingId, EQUIPMENT, available, bookingProblem, toCSV,
+        DEFAULT_SETTINGS, DEFAULT_SPACES
+      };
+    })();
+
+    // =========================================================================
+    // 3. CAMADA DE DADOS (Firebase Firestore + fallback local em preview)
+    // =========================================================================
+    (function () {
+      'use strict';
+      const C = window.Core;
+      const COLLECTIONS = ['users', 'spaces', 'bookings', 'damages', 'settings'];
+      const clone = o => JSON.parse(JSON.stringify(o));
+      const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      const empty = () => ({ users: [], spaces: [], bookings: [], damages: [], settings: [] });
+
+      function demoStore(config) {
+        const KEY = 'edulab_ivone_escola_v1';
+        let session, db, emit;
+
+        function seed() {
+          const d = empty();
+          d.users = [
+            { id: 'direcao', name: 'Kaio Daniel de Souza da Costa', email: config.adminEmail, subject: 'Gestão Escolar', role: 'admin' },
+            { id: 'marcos', name: 'Marcos Silva', email: 'marcos.silva@escola.pr.gov.br', subject: 'Sociologia', role: 'professor' },
+            { id: 'vanessa', name: 'Vanessa Freitas', email: 'vanessa.freitas@escola.pr.gov.br', subject: 'Língua Portuguesa', role: 'professor' },
+            { id: 'helena', name: 'Helena Souza', email: 'helena.souza@escola.pr.gov.br', subject: 'Arte', role: 'professor' }
+          ];
+          d.spaces = clone(C.DEFAULT_SPACES);
+          d.settings = [{ id: 'main', ...clone(C.DEFAULT_SETTINGS), schoolName: config.defaultSchoolName }];
+
+          let day = C.today();
+          while ([0, 6].includes(C.parseISO(day).getDay())) day = C.addDays(day, 1);
+
+          const add = (targetDate, slotId, spaceId, teacherId, className, tabletQty, notes) => {
+            const slot = C.DEFAULT_SETTINGS.slots.find(s => s.id === slotId);
+            const t = d.users.find(u => u.id === teacherId);
+            d.bookings.push({
+              id: C.bookingId(targetDate, slotId, spaceId),
+              date: targetDate,
+              slotId,
+              start: slot.start,
+              end: slot.end,
+              spaceId,
+              teacherId,
+              teacherName: t.name,
+              subject: t.subject,
+              className,
+              tabletQty,
+              notes,
+              status: 'reservado'
+            });
+          };
+
+          add(day, 'm1', 'lab1', 'vanessa', '2º Ano A', 0, 'Produção textual em plataforma digital.');
+          add(day, 'm2', 'video', 'marcos', '3º Ano B', 0, 'Documentário e debate sobre cidadania.');
+          add(day, 'm3', 'tablets', 'marcos', '1º Ano C (Sala 04)', 28, 'Quiz interativo de Sociologia na sala de aula.');
+          add(day, 't1', 'lab3', 'helena', '2º Ano B', 0, 'Oficina de artes visuais e design digital.');
+
+          d.damages = [
+            {
+              id: uid(),
+              date: day,
+              spaceId: 'tablets',
+              type: 'tablets',
+              qty: 1,
+              tag: 'Tablet #09 (Carrinho Móvel)',
+              description: 'Tela trincada no canto inferior após queda durante atividade em sala.',
+              severity: 'Alta',
+              status: 'Pendente',
+              reportedBy: 'marcos',
+              reportedByName: 'Marcos Silva'
+            }
+          ];
+          return d;
+        }
+
+        const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+        const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { console.warn(e); } };
+        const commit = () => { save(); emit(clone(db)); };
+        const refresh = () => { db = read() || db; };
+
+        return {
+          mode: 'demo',
+          async init(onData, onAuth) {
+            emit = onData;
+            db = read() || seed();
+            save();
+            session = onAuth;
+            window.addEventListener('storage', e => { if (e.key === KEY) { refresh(); emit(clone(db)); } });
+            emit(clone(db));
+            let current = null;
+            try { current = sessionStorage.getItem(KEY + '_user'); } catch {}
+            onAuth(clone(db.users.find(u => u.id === current) || null));
+          },
+          async signIn(email) {
+            refresh();
+            if (!C.isEscolaEmail(email)) {
+              throw new Error('Acesso permitido somente com e-mail institucional (@escola).');
+            }
+            let user = db.users.find(u => u.email.toLowerCase() === email);
+            if (!user) {
+              const admin = email === config.adminEmail.toLowerCase();
+              user = {
+                id: uid(),
+                name: admin ? 'Kaio Daniel de Souza da Costa' : C.formatNameFromEmail(email),
+                email,
+                subject: '',
+                role: admin ? 'admin' : 'professor'
+              };
+              db.users.push(user);
+              commit();
+            }
+            try { sessionStorage.setItem(KEY + '_user', user.id); } catch {}
+            session(clone(user));
+          },
+          async signOut() {
+            try { sessionStorage.removeItem(KEY + '_user'); } catch {}
+            session(null);
+          },
+          async put(col, id, data) {
+            refresh();
+            id = id || uid();
+            const i = db[col].findIndex(x => x.id === id);
+            if (i < 0) db[col].push({ ...data, id });
+            else db[col][i] = { ...db[col][i], ...data, id };
+            commit();
+            return id;
+          },
+          async remove(col, id) { refresh(); db[col] = db[col].filter(x => x.id !== id); commit(); },
+          async createBookings(list) {
+            refresh();
+            const created = [], skipped = [];
+            for (const b of list) {
+              if (db.bookings.some(x => x.id === b.id)) skipped.push(b.date);
+              else { db.bookings.push(b); created.push(b.date); }
+            }
+            commit();
+            return { created, skipped };
+          },
+          async fetchBookings(from, to) { refresh(); return clone(db.bookings.filter(b => b.date >= from && b.date <= to)); },
+          reset() { db = seed(); commit(); }
+        };
+      }
+
+      function firebaseStore(config) {
+        const BASE = 'https://www.gstatic.com/firebasejs/13.4.0/';
+        let A, F, auth, db, expected, unsubs = [];
+        const stop = () => { unsubs.forEach(u => u()); unsubs = []; };
+        return {
+          mode: 'escola',
+          since: C.addDays(C.today(), -60),
+          async init(onData, onAuth, onError) {
+            const [app, a, f] = await Promise.all(['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js']
+              .map(file => import(BASE + file)));
+            A = a; F = f;
+            const fb = app.initializeApp(config.firebase);
+            auth = A.getAuth(fb);
+            db = F.initializeFirestore(fb, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
+
+            let data = empty();
+            const listen = col => {
+              let ref = F.collection(db, col);
+              if (col === 'bookings') ref = F.query(ref, F.where('date', '>=', this.since));
+              unsubs.push(F.onSnapshot(ref, snap => {
+                data[col] = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                onData(data);
+              }, onError));
+            };
+
+            A.onAuthStateChanged(auth, async user => {
+              stop();
+              data = empty();
+              if (!user || (expected && user.email.toLowerCase() !== expected)) return onAuth(null);
+              try {
+                const email = user.email.toLowerCase();
+                if (!C.isEscolaEmail(email)) {
+                  await this.signOut();
+                  return onAuth(null);
+                }
+                const ref = F.doc(db, 'users', user.uid);
+                if (!(await F.getDoc(ref)).exists()) {
+                  const admin = email === config.adminEmail.toLowerCase();
+                  await F.setDoc(ref, {
+                    name: (user.displayName || C.formatNameFromEmail(email)).slice(0, 80),
+                    email,
+                    subject: '',
+                    role: admin ? 'admin' : 'pendente'
+                  });
+                }
+                let role;
+                unsubs.push(F.onSnapshot(ref, snap => {
+                  const me = { ...snap.data(), id: user.uid };
+                  me.role = C.roleOf(me, config.adminEmail);
+                  onAuth(me);
+                  if (me.role === role) return;
+                  role = me.role;
+                  unsubs.splice(1).forEach(u => u());
+                  data = empty();
+                  if (role === 'admin' || role === 'professor') COLLECTIONS.forEach(listen);
+                }, onError));
+              } catch (e) { onError(e); }
+            });
+          },
+          signIn(email) {
+            if (!C.isEscolaEmail(email)) {
+              return Promise.reject(new Error('Acesso permitido somente com e-mail institucional (@escola).'));
+            }
+            expected = email;
+            const provider = new A.GoogleAuthProvider();
+            provider.setCustomParameters({ login_hint: email, prompt: 'select_account' });
+            return A.signInWithPopup(auth, provider).then(async result => {
+              expected = null;
+              const got = (result.user.email || '').toLowerCase();
+              if (!C.isEscolaEmail(got)) {
+                await this.signOut();
+                throw new Error('Use uma conta Google institucional (@escola).');
+              }
+              if (got !== email) {
+                await this.signOut();
+                throw new Error(`Você escolheu outra conta Google. Entre com ${email}.`);
+              }
+            }).catch(err => { expected = null; throw err; });
+          },
+          signOut() { stop(); return A.signOut(auth); },
+          async put(col, id, data) {
+            const { id: _ignored, ...fields } = data;
+            const ref = id ? F.doc(db, col, id) : F.doc(F.collection(db, col));
+            await F.setDoc(ref, fields, { merge: true });
+            return ref.id;
+          },
+          remove(col, id) { return F.deleteDoc(F.doc(db, col, id)); },
+          async createBookings(list) {
+            const created = [], skipped = [];
+            for (const { id, ...fields } of list) {
+              const ref = F.doc(db, 'bookings', id);
+              const ok = await F.runTransaction(db, async tx => {
+                if ((await tx.get(ref)).exists()) return false;
+                tx.set(ref, fields);
+                return true;
+              });
+              (ok ? created : skipped).push(fields.date);
+            }
+            return { created, skipped };
+          },
+          async fetchBookings(from, to) {
+            const q = F.query(F.collection(db, 'bookings'), F.where('date', '>=', from), F.where('date', '<=', to));
+            return (await F.getDocs(q)).docs.map(d => ({ ...d.data(), id: d.id }));
+          }
+        };
+      }
+
+      window.createStore = config => {
+        const isPreviewSandbox = window.location.protocol === 'blob:' || window.location.protocol === 'about:' || window.location.hostname.includes('usercontent');
+        return (config.firebase && !isPreviewSandbox) ? firebaseStore(config) : demoStore(config);
+      };
+    })();
+
+    // =========================================================================
+    // 4. INTERFACE E FLUXO DO APLICATIVO
+    // =========================================================================
+    (function () {
+      'use strict';
+      const C = window.Core;
+      const CFG = window.EDULAB_CONFIG;
+      const store = window.createStore(CFG);
+      const e = C.esc;
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const app = $('#app');
+      const dlg = $('#dialog');
+
+      let data = { users: [], spaces: [], bookings: [], damages: [], settings: [] };
+      let me = null;
+      const ui = {
+        tab: 'hoje',
+        date: C.today(),
+        space: 'all',
+        from: C.today().slice(0, 4) + '-01-01',
+        to: C.today().slice(0, 4) + '-12-31',
+        teacher: 'all',
+        report: null,
+        damageFilter: 'abertas'
+      };
+
+      const settings = () => ({ ...C.DEFAULT_SETTINGS, ...data.settings.find(s => s.id === 'main') });
+      const slots = () => [...settings().slots].sort((a, b) => a.start.localeCompare(b.start));
+      const isAdmin = () => me?.role === 'admin';
+      const spaceById = id => data.spaces.find(s => s.id === id) || { id, name: 'Espaço removido', inventory: {} };
+      const spaces = () => [...data.spaces].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+
+      const schoolLogoSVG = (size = 40) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Colégio Estadual Ivone Soares Castanharo">
+          <path d="M32 4L54 13V30C54 44.5 44.6 55.8 32 60C19.4 55.8 10 44.5 10 30V13L32 4Z" fill="#1B2E4B" stroke="#0099E5" stroke-width="3"/>
+          <path d="M20 25L32 19L44 25L32 31L20 25Z" fill="#38BDF8"/>
+          <path d="M23 32V41C23 41 27.5 44 32 44C36.5 44 41 41 41 41V32L32 36.5L23 32Z" fill="#FFFFFF"/>
+          <circle cx="44" cy="25" r="2" fill="#FBBF24"/>
+          <path d="M44 27V35" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+
+      const googleIconSVG = `
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>`;
+
+      const footerHTML = `<footer class="site-footer">Site desenvolvido por Kaio Daniel de Souza da Costa</footer>`;
+      const option = (value, label, selected) => `<option value="${e(value)}"${value === selected ? ' selected' : ''}>${e(label)}</option>`;
+      const btn = (action, label, id = '', cls = '') =>
+        `<button type="button" class="btn ${cls}" data-action="${action}" data-id="${e(id)}">${label}</button>`;
+
+      function toast(msg, type = '') {
+        const t = document.createElement('div');
+        t.className = 'toast ' + type;
+        t.textContent = msg;
+        const form = dlg.open && $('form', dlg);
+        if (form) { $('.toast', form)?.remove(); form.prepend(t); t.scrollIntoView({ block: 'nearest' }); }
+        else $('#toasts').append(t);
+        setTimeout(() => t.remove(), 4500);
+      }
+
+      function fail(err) {
+        console.error(err);
+        toast(err?.code === 'permission-denied'
+          ? 'Sem permissão para essa ação.'
+          : 'Não foi possível concluir a operação. Tente novamente.', 'bad');
+      }
+
+      function openDialog(title, body, onSubmit, submitLabel = 'Salvar') {
+        dlg.innerHTML = `<form novalidate><h2>${e(title)}</h2>${body}
+          <div class="row between" style="margin-top:14px">${btn('close', 'Voltar')}
+          <button class="btn primary" type="submit">${e(submitLabel)}</button></div></form>`;
+        const form = $('form', dlg);
+        form.addEventListener('submit', async ev => {
+          ev.preventDefault();
+          if (!form.reportValidity()) return;
+          const send = $('[type=submit]', form);
+          send.disabled = true;
+          try {
+            const keep = await onSubmit(Object.fromEntries(new FormData(form)), form);
+            if (keep !== false) dlg.close(); else send.disabled = false;
+          } catch (err) { send.disabled = false; fail(err); }
+        });
+        if (!dlg.open) dlg.showModal();
+        return form;
+      }
+
+      function confirmDialog(title, text, action, label = 'Confirmar') {
+        openDialog(title, `<p style="margin-bottom:14px">${e(text)}</p>`, action, label);
+      }
+
+      function render() {
+        if (!me) return renderLogin();
+        if (!['admin', 'professor'].includes(me.role)) return renderWaiting();
+        const s = settings();
+        const pending = data.users.filter(u => u.role === 'pendente').length;
+        const tabs = [['hoje', 'Hoje'], ['agenda', 'Agenda'], ['avarias', 'Avarias'], ['relatorio', 'Relatório']];
+        if (isAdmin()) tabs.push(['gestao', 'Gestão' + (pending ? `<span class="badge">${pending}</span>` : '')]);
+        if (!tabs.some(t => t[0] === ui.tab)) ui.tab = 'hoje';
+
+        const account = `<div class="row">
+          <button class="btn ghost small" data-action="profile">Meu perfil</button>
+          ${btn('signout', 'Sair', '', 'ghost small')}
+        </div>`;
+
+        const views = { hoje: viewToday, agenda: viewAgenda, avarias: viewDamages, relatorio: viewReport, gestao: viewAdmin };
+        const y = window.scrollY;
+
+        app.innerHTML = `<div class="shell">
+          <header>
+            <div class="top">
+              <div class="brand-row">
+                <div class="school-logo">${schoolLogoSVG(38)}</div>
+                <div>
+                  <span class="school-pill">${e(s.schoolName)}</span>
+                  <h1>Olá, ${e(me.name)}</h1>
+                  <p>${isAdmin() ? 'Administrador Geral' : `Professor(a) • ${e(me.subject || 'Docente')}`} (${e(me.email)})</p>
+                </div>
+              </div>
+              ${account}
+            </div>
+          </header>
+          <nav aria-label="Seções">${tabs.map(([id, label]) =>
+            `<button data-action="tab" data-id="${id}"${ui.tab === id ? ' aria-current="page"' : ''}>${label}</button>`).join('')}</nav>
+          <main>${views[ui.tab]()}</main>
+          ${footerHTML}
+        </div>`;
+        window.scrollTo(0, y);
+      }
+
+      function renderLogin() {
+        const choice = (value, label) => `<label class="choice"><input type="radio" name="choice" value="${value}" required>${label}</label>`;
+        app.innerHTML = `<div class="shell login">
+          <div class="login-hero">
+            <div class="brand-row">
+              <div class="school-logo">${schoolLogoSVG(40)}</div>
+              <div>
+                <span class="school-pill">${e(CFG.defaultSchoolName)}</span>
+                <h1>EduLab Agenda</h1>
+              </div>
+            </div>
+            <p>Acesso institucional exclusivo para professores e direção com conta Google <b>@escola</b>.</p>
+          </div>
+
+          <form class="card" id="login" novalidate>
+            <fieldset><legend>Perfil de acesso:</legend>${choice('professor', 'Professor')}${choice('admin', 'Administrador')}</fieldset>
+            <label>E-mail institucional (@escola)
+              <input type="email" name="email" autocomplete="email" placeholder="seu.nome@escola.pr.gov.br" required>
+            </label>
+            <label>Senha da conta Google (@escola)
+              <input type="password" name="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+            </label>
+            <button type="submit" class="google-btn">
+              ${googleIconSVG}
+              <span>Entrar com o Google (@escola)</span>
+            </button>
+          </form>
+          ${footerHTML}
+        </div>`;
+
+        $('#login').addEventListener('submit', ev => {
+          ev.preventDefault();
+          const form = ev.target;
+          const email = form.email.value.trim().toLowerCase();
+          const password = form.password.value;
+          const picked = form.elements.choice.value;
+          const problem = picked ? C.loginProblem(email, picked, CFG.adminEmail) : 'Escolha se você é professor ou administrador.';
+          if (problem) return toast(problem, 'bad');
+          if (!password || password.length < 4) return toast('Digite a senha da sua conta Google @escola.', 'bad');
+          store.signIn(email).catch(err => {
+            if (err?.message) toast(err.message, 'bad');
+            else if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(err?.code)) toast('Login cancelado.');
+            else fail(err);
+          });
+        });
+      }
+
+      function renderWaiting() {
+        const off = me.role === 'inativo';
+        app.innerHTML = `<div class="shell"><div class="card" style="margin-top:60px;text-align:center">
+          <h2>${off ? 'Acesso desativado' : 'Aguardando aprovação da direção'}</h2>
+          <p class="muted" style="margin-top:8px">${off ? 'Fale com a direção da escola.' : `Seu cadastro (${e(me.email)}) foi enviado. O administrador precisa liberar o seu acesso.`}</p><br>
+          ${btn('signout', 'Sair')}
+        </div>${footerHTML}</div>`;
+      }
+
+      function bookingCell(b) {
+        const mine = b.teacherId === me.id;
+        const can = mine || isAdmin();
+        const status = { reservado: ['Reservado', 'warn'], em_uso: ['Em uso', 'info'], concluido: ['Concluído', 'ok'] }[b.status] || ['Reservado', 'warn'];
+        let actions = '';
+        if (can && b.status === 'reservado') {
+          if (b.date === C.today()) actions += btn('checkin', 'Check-in', b.id, 'small primary');
+          if (b.date >= C.today() || isAdmin()) actions += btn('cancel', 'Cancelar', b.id, 'small danger');
+        }
+        if (can && b.status === 'em_uso') actions += btn('checkout', 'Check-out', b.id, 'small primary');
+
+        return `<div class="cell ${mine ? 'mine' : ''}">
+          <div class="row between"><b>${e(spaceById(b.spaceId).name)}</b><span class="tag ${status[1]}">${status[0]}</span></div>
+          <div style="margin-top:4px;font-weight:600">${e(b.subject)} (${e(b.className)})</div>
+          <div class="muted">${e(b.teacherName)}${b.tabletQty ? ` • ${e(b.tabletQty)} tablets p/ sala` : ''}</div>
+          ${b.notes ? `<div class="muted" style="margin-top:2px">${e(b.notes)}</div>` : ''}
+          ${b.checkoutNote ? `<div class="muted">Devolução: ${e(b.checkoutNote)}</div>` : ''}
+          ${actions ? `<div class="row" style="margin-top:8px">${actions}</div>` : ''}
+        </div>`;
+      }
+
+      function timeline(date) {
+        const shown = spaces().filter(s => ui.space === 'all' || s.id === ui.space);
+        if (!shown.length) return '<p class="muted">Nenhum espaço cadastrado ainda.</p>';
+        const s = settings();
+        return slots().map(slot => `<div class="slot"><time>${e(slot.start)}<small>${e(slot.end)}</small><small>${e(slot.label)}</small></time><div class="cells">
+          ${shown.map(space => {
+            const found = data.bookings.find(b => b.id === C.bookingId(date, slot.id, space.id));
+            if (found) return bookingCell(found);
+            const problem = C.bookingProblem({ date, slot, space, bookings: data.bookings, settings: s, isAdmin: isAdmin() });
+            return problem
+              ? `<div class="cell off"><b>${e(space.name)}</b><div class="muted">${e(problem)}</div></div>`
+              : `<div class="cell free row between"><div><b>${e(space.name)}</b><div class="muted">Livre</div></div>
+                  <button class="btn small" data-action="book" data-date="${date}" data-slot="${e(slot.id)}" data-space="${e(space.id)}">Reservar</button></div>`;
+          }).join('')}</div></div>`).join('');
+      }
+
+      const spaceFilter = () => `<select data-change="space" aria-label="Filtrar por espaço">
+        ${option('all', 'Todos os espaços', ui.space)}${spaces().map(s => option(s.id, s.name, ui.space)).join('')}</select>`;
+
+      function viewToday() {
+        const hoje = C.today();
+        const todays = data.bookings.filter(b => b.date === hoje);
+        const totalCap = spaces().filter(s => !s.blocked).length * slots().length;
+        const freeToday = Math.max(0, totalCap - todays.length);
+        const mine = data.bookings.filter(b => b.teacherId === me.id && b.date >= hoje && b.status !== 'concluido')
+          .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+        const forgotten = data.bookings.filter(b => b.status === 'em_uso' && (b.date < hoje || (b.date === hoje && b.end < C.nowHM()))
+          && (isAdmin() || b.teacherId === me.id));
+        const open = data.damages.filter(d => d.status !== 'Resolvido').length;
+
+        return `
+          ${forgotten.length ? `<section class="card" style="border-color:#F59E0B"><h2>Check-out pendente</h2><div class="cells">${forgotten.map(bookingCell).join('')}</div></section>` : ''}
+          <section class="card">
+            <div class="grid">
+              <div class="stat sky"><b>${todays.length}</b><span class="muted">reservas hoje</span></div>
+              <div class="stat ok"><b>${freeToday}</b><span class="muted">horários livres hoje</span></div>
+              <div class="stat"><b>${mine.length}</b><span class="muted">minhas próximas aulas</span></div>
+              <div class="stat bad"><b>${open}</b><span class="muted">avarias em aberto</span></div>
+            </div>
+            <div class="row" style="margin-top:14px">
+              ${btn('book', '+ Nova reserva', '', 'primary')}
+              ${btn('share', 'Copiar resumo para WhatsApp')}
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Minhas próximas reservas</h2>
+            ${mine.slice(0, 5).map(b => `<div class="item row between">
+              <div>
+                <b>${C.formatBR(b.date)} às ${e(b.start)}</b>
+                <div class="muted">${e(spaceById(b.spaceId).name)} • ${e(b.className)}${b.tabletQty ? ` • ${e(b.tabletQty)} tablets` : ''}</div>
+              </div>
+              ${b.status === 'reservado' ? btn('cancel', 'Cancelar', b.id, 'small danger') : btn('checkout', 'Check-out', b.id, 'small primary')}
+            </div>`).join('') || '<p class="muted">Você não tem reservas futuras.</p>'}
+          </section>
+
+          <section class="card">
+            <div class="row between" style="margin-bottom:12px">
+              <h2>Aulas de hoje (${C.formatBR(hoje)})</h2>
+              ${spaceFilter()}
+            </div>
+            ${timeline(hoje)}
+          </section>`;
+      }
+
+      function viewAgenda() {
+        const start = C.weekStart(ui.date);
+        const names = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+        const month = C.parseISO(ui.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+        const old = store.since && ui.date < store.since;
+        return `<section class="card">
+          <div class="row between">${btn('shift', '‹ Semana', '-7', 'small')}<b style="text-transform:capitalize">${month}</b>${btn('shift', 'Semana ›', '7', 'small')}</div>
+          <div class="days">${names.map((n, i) => {
+            const d = C.addDays(start, i);
+            const count = data.bookings.filter(b => b.date === d).length;
+            return `<button data-action="day" data-id="${d}" aria-pressed="${d === ui.date}" aria-label="${C.formatBR(d)}, ${count} reservas">
+              <small>${n}</small>${d.slice(8)}<small>${count || '·'}</small></button>`;
+          }).join('')}</div>
+          <div class="row"><input type="date" data-change="date" value="${ui.date}" aria-label="Ir para a data">${btn('today', 'Hoje')}${spaceFilter()}</div>
+        </section>
+        <section class="card">
+          <div class="row between" style="margin-bottom:12px"><h2>Agendamentos de ${C.formatBR(ui.date)}</h2>${btn('share', 'Copiar resumo', '', 'small')}</div>
+          ${old ? '<p class="muted">Datas com mais de 60 dias aparecem apenas no Relatório.</p>' : timeline(ui.date)}
+        </section>`;
+      }
+
+      function viewDamages() {
+        const list = data.damages.filter(d => ui.damageFilter === 'todas' || d.status !== 'Resolvido')
+          .sort((a, b) => b.date.localeCompare(a.date));
+        const cls = { Pendente: 'bad', 'Em Reparo': 'warn', Resolvido: 'ok' };
+        return `<section class="card">
+          <div class="row between"><h2>Equipamentos com problema</h2>${btn('damage', '+ Registrar avaria', '', 'primary')}</div>
+          <div class="row" style="margin-bottom:8px"><select data-change="damage-filter" aria-label="Filtrar avarias">${option('abertas', 'Em aberto', ui.damageFilter)}${option('todas', 'Todas', ui.damageFilter)}</select></div>
+          ${list.map(d => `<div class="item">
+            <div class="row"><span class="tag ${cls[d.status] || ''}">${e(d.status)}</span><b>${e(d.tag)}</b><span class="muted">${e(spaceById(d.spaceId).name)} • ${C.formatBR(d.date)}</span></div>
+            <div style="margin-top:4px">${e(d.description)}</div>
+            <div class="muted">${e(C.EQUIPMENT[d.type] || d.type)}: ${e(d.qty)} • Gravidade ${e(d.severity)} • Registrado por ${e(d.reportedByName)}</div>
+            ${d.resolution ? `<div class="muted">Retorno da direção: ${e(d.resolution)}</div>` : ''}
+            ${isAdmin() ? `<div style="margin-top:6px">${btn('damage-status', 'Atualizar situação', d.id, 'small')}</div>` : ''}
+          </div>`).join('') || '<p class="muted" style="margin-top:12px">Nenhuma avaria neste filtro.</p>'}
+        </section>`;
+      }
+
+      function reportRows() {
+        const teacher = isAdmin() ? ui.teacher : me.id;
+        return (ui.report || data.bookings)
+          .filter(b => b.date >= ui.from && b.date <= ui.to && (teacher === 'all' || b.teacherId === teacher)
+            && (ui.space === 'all' || b.spaceId === ui.space))
+          .sort((a, b) => (b.date + b.start).localeCompare(a.date + a.start));
+      }
+
+      function viewReport() {
+        const rows = reportRows();
+        const used = rows.filter(b => b.status !== 'reservado').length;
+        const teacherFilter = isAdmin() ? ui.teacher : me.id;
+        const myDamages = data.damages.filter(d => teacherFilter === 'all' || d.reportedBy === teacherFilter);
+
+        const count = key => Object.entries(rows.reduce((acc, b) => (acc[key(b)] = (acc[key(b)] || 0) + 1, acc), {}))
+          .sort((a, b) => b[1] - a[1]);
+        const summary = (title, list) => `<div><b>${title}</b>${list.map(([k, v]) => `<div class="item row between"><span>${e(k)}</span><b>${v}</b></div>`).join('') || '<p class="muted">Sem dados.</p>'}</div>`;
+        const who = !isAdmin() ? me.name : ui.teacher === 'all' ? 'Todos os professores' : data.users.find(u => u.id === ui.teacher)?.name || '';
+
+        return `<section class="card no-print"><h2>Filtros do Relatório</h2><div class="grid">
+            <label>De<input type="date" data-change="from" value="${ui.from}"></label>
+            <label>Até<input type="date" data-change="to" value="${ui.to}"></label>
+            <label>Espaço${spaceFilter()}</label>
+            ${isAdmin() ? `<label>Professor<select data-change="teacher">${option('all', 'Todos', ui.teacher)}${data.users.map(u => option(u.id, u.name, ui.teacher)).join('')}</select></label>` : ''}</div>
+            <div class="row">${btn('print', 'Imprimir / PDF', '', 'primary')}${btn('csv', 'Baixar planilha (CSV)')}</div></section>
+          <section class="card">
+            <div class="print"><h2>${e(settings().schoolName)} • Relatório Oficial de Uso</h2></div>
+            <h2>${e(who)} • ${C.formatBR(ui.from)} a ${C.formatBR(ui.to)}</h2>
+            <div class="grid">
+              <div class="stat sky"><b>${rows.length}</b><span class="muted">usos / reservas</span></div>
+              <div class="stat ok"><b>${used}</b><span class="muted">com check-in</span></div>
+              <div class="stat bad"><b>${myDamages.length}</b><span class="muted">equipamentos danificados</span></div>
+            </div>
+          </section>
+          <section class="card"><div class="grid">${summary('Usos por espaço', count(b => spaceById(b.spaceId).name))}
+            ${summary(isAdmin() ? 'Usos por professor' : 'Usos por turma', count(b => (isAdmin() ? b.teacherName : b.className)))}</div></section>
+          <section class="card table">
+            <h2>Histórico Detalhado</h2>
+            <table><thead><tr><th>Data</th><th>Hora</th><th>Espaço</th><th>Aula / turma</th><th>Professor</th><th>Situação</th></tr></thead>
+            <tbody>${rows.map(b => `<tr><td>${C.formatBR(b.date)}</td><td>${e(b.start)}</td><td>${e(spaceById(b.spaceId).name)}${b.tabletQty ? ` (${e(b.tabletQty)} tablets)` : ''}</td>
+              <td>${e(b.subject)} (${e(b.className)})</td><td>${e(b.teacherName)}</td><td>${e({ reservado: 'Reservado', em_uso: 'Em uso', concluido: 'Concluído' }[b.status])}</td></tr>`).join('')
+              || '<tr><td colspan="6">Nenhuma reserva no período.</td></tr>'}</tbody></table>
+          </section>`;
+      }
+
+      function viewAdmin() {
+        const order = { pendente: 0, admin: 1, professor: 2, inativo: 3 };
+        const users = [...data.users].sort((a, b) => order[a.role] - order[b.role] || a.name.localeCompare(b.name, 'pt-BR'));
+        const s = settings();
+        return `<section class="card"><h2>Pessoas (Professores e Direção)</h2>
+          ${users.map(u => `<div class="item row between"><div><b>${e(u.name)}</b> ${u.role === 'pendente' ? '<span class="tag warn">Aguardando</span>' : ''}<div class="muted">${e(u.email)}</div></div>
+            ${C.roleOf(u, CFG.adminEmail) === 'admin' ? '<span class="tag info">Administrador</span>'
+              : `<select data-change="role" data-id="${e(u.id)}" aria-label="Acesso de ${e(u.name)}" style="width:auto">
+              ${[['pendente', 'Aguardando'], ['professor', 'Professor liberado'], ['inativo', 'Bloqueado']].map(([r, l]) => option(r, l, C.roleOf(u, CFG.adminEmail))).join('')}</select>`}</div>`).join('')}</section>
+          <section class="card"><div class="row between"><h2>Espaços e inventário</h2>${btn('space-edit', '+ Novo espaço', '', 'small')}</div>
+          ${spaces().map(sp => `<div class="item row between"><div><b>${e(sp.name)}</b> ${sp.blocked ? '<span class="tag bad">Interditado</span>' : ''}
+            <div class="muted">${Object.keys(sp.inventory || {}).filter(k => sp.inventory[k]).map(k => `${e(C.EQUIPMENT[k])}: ${C.available(sp, data.damages, k)}/${e(sp.inventory[k])}`).join(' • ')}</div></div>
+            <div class="row">${btn('space-block', sp.blocked ? 'Liberar' : 'Interditar', sp.id, 'small')}${btn('space-edit', 'Editar quantidades', sp.id, 'small')}</div></div>`).join('')
+            || `<p class="muted">Comece cadastrando os espaços.</p>${btn('seed', 'Criar os 5 espaços padrão', '', 'primary')}`}</section>
+          <section class="card"><h2>Escola e calendário</h2>
+            <p class="muted">${e(s.schoolName)} • ${s.slots.length} horários • ${s.holidays.length} dias sem aula • reserva com até ${e(s.maxAdvanceDays)} dias</p>
+            <div class="row" style="margin-top:10px">${btn('settings', 'Editar configurações')}${btn('backup', 'Baixar cópia de segurança')}
+            ${store.mode === 'demo' ? btn('reset', 'Restaurar demonstração', '', 'danger') : ''}</div></section>`;
+      }
+
+      function bookingForm(preset = {}) {
+        const open = spaces().filter(s => !s.blocked);
+        if (!open.length) return toast('Não há espaços disponíveis para reserva.', 'bad');
+        const s = settings();
+        const teachers = data.users.filter(u => ['professor', 'admin'].includes(u.role));
+        const defaultSlot = preset.slot || slots().find(x => (preset.date || ui.date) > C.today() || x.end > C.nowHM())?.id || slots()[0]?.id;
+
+        const form = openDialog('Nova reserva', `
+          <div class="alert" id="problem" role="alert"></div>
+          <div class="grid">
+            <label>Espaço ou kit<select name="space">${open.map(x => option(x.id, x.name, preset.space)).join('')}</select></label>
+            <label>Data<input type="date" name="date" min="${C.today()}" value="${preset.date || (ui.date < C.today() ? C.today() : ui.date)}" required></label>
+            <label>Horário<select name="slot">${slots().map(x => option(x.id, `${x.label} (${x.start} às ${x.end})`, defaultSlot)).join('')}</select></label>
+            <label>Disciplina<select name="subject">${[...new Set([...s.subjects, me.subject].filter(Boolean))].sort().map(x => option(x, x, me.subject)).join('')}</select></label>
+            <label>Turma<input name="className" maxlength="60" required placeholder="Ex.: 2º Ano B"></label>
+            ${isAdmin() ? `<label>Professor<select name="teacher">${teachers.map(t => option(t.id, t.name, me.id)).join('')}</select></label>` : ''}
+            <label id="qty">Quantidade de tablets<input type="number" name="tabletQty" min="1" step="1"></label>
+          </div>
+          <label>Atividade / observações<input name="notes" maxlength="200" placeholder="Ex.: Pesquisa orientada em duplas"></label>
+          <label>Repetir semanalmente<select name="weeks">${option('1', 'Não repetir', '1')}${[2, 4, 8, 12].map(n => option(String(n), `Por ${n} semanas`, '1')).join('')}</select></label>`,
+        async v => {
+          const space = spaceById(v.space);
+          const slot = slots().find(x => x.id === v.slot);
+          const teacher = isAdmin() ? data.users.find(u => u.id === v.teacher) : me;
+          const check = date => C.bookingProblem({ date, slot, space, bookings: data.bookings, settings: s, isAdmin: isAdmin() });
+          const first = check(v.date);
+          if (first) { toast(first, 'bad'); return false; }
+          if (!v.className.trim()) { toast('Informe a turma.', 'bad'); return false; }
+
+          const list = [], skipped = [];
+          for (let w = 0; w < Number(v.weeks); w++) {
+            const date = C.addDays(v.date, w * 7);
+            if (check(date)) { skipped.push(date); continue; }
+            list.push({
+              id: C.bookingId(date, slot.id, space.id),
+              date,
+              slotId: slot.id,
+              start: slot.start,
+              end: slot.end,
+              spaceId: space.id,
+              teacherId: teacher.id,
+              teacherName: teacher.name,
+              subject: v.subject,
+              className: v.className.trim(),
+              tabletQty: space.mobile ? Number(v.tabletQty) : 0,
+              notes: v.notes.trim(),
+              status: 'reservado'
+            });
+          }
+          const result = await store.createBookings(list);
+          const lost = [...skipped, ...result.skipped].sort();
+          if (!result.created.length) { toast('Esse horário acabou de ser reservado por outra pessoa.', 'bad'); return false; }
+          ui.date = v.date;
+          toast(`${result.created.length} reserva(s) confirmada(s).` + (lost.length ? ` Não reservadas: ${lost.map(C.formatBR).join(', ')}.` : ''), 'ok');
+          render();
+        }, 'Confirmar reserva');
+
+        const update = () => {
+          const space = spaceById(form.space.value);
+          const qty = $('#qty', form);
+          qty.hidden = !space.mobile;
+          const input = form.tabletQty;
+          input.disabled = !space.mobile;
+          if (space.mobile) {
+            const max = C.available(space, data.damages, 'tablets');
+            input.max = max;
+            input.required = true;
+            if (input.dataset.space !== space.id) { input.dataset.space = space.id; input.value = max; }
+            qty.firstChild.textContent = `Tablets p/ levar na sala (máximo ${max})`;
+          }
+          const slotObj = slots().find(x => x.id === form.slot.value);
+          const problem = C.bookingProblem({
+            date: form.date.value,
+            slot: slotObj,
+            space,
+            bookings: data.bookings,
+            settings: s,
+            isAdmin: isAdmin()
+          });
+          const alertBox = $('#problem', form);
+          if (problem) {
+            const freeAlt = open.filter(sp => !C.bookingProblem({
+              date: form.date.value,
+              slot: slotObj,
+              space: sp,
+              bookings: data.bookings,
+              settings: s,
+              isAdmin: isAdmin()
+            }));
+            alertBox.innerHTML = `<div>${e(problem)}</div>` + (freeAlt.length
+              ? `<div style="margin-top:6px;font-weight:700">Livres neste mesmo horário: ${freeAlt.map(sp => e(sp.name)).join(', ')}</div>`
+              : '');
+          } else {
+            alertBox.innerHTML = '';
+          }
+          $('[type=submit]', form).disabled = !!problem;
+        };
+        form.addEventListener('change', update);
+        update();
+      }
+
+      function damageForm(preset = {}) {
+        if (!data.spaces.length) return toast('Cadastre um espaço primeiro.', 'bad');
+        openDialog('Registrar avaria', `<div class="grid">
+            <label>Espaço ou kit<select name="spaceId">${spaces().map(s => option(s.id, s.name, preset.spaceId)).join('')}</select></label>
+            <label>Tipo<select name="type">${Object.entries(C.EQUIPMENT).map(([k, l]) => option(k, l, preset.type || 'computadores')).join('')}</select></label>
+            <label>Quantidade<input type="number" name="qty" min="1" max="100" step="1" value="1" required></label>
+            <label>Gravidade<select name="severity">${['Baixa', 'Média', 'Alta'].map(x => option(x, x, 'Média')).join('')}</select></label></div>
+          <label>Identificação do equipamento<input name="tag" maxlength="80" required placeholder="Ex.: Notebook #14, bancada 3"></label>
+          <label>O que aconteceu<textarea name="description" rows="3" maxlength="500" required></textarea></label>`,
+        async v => {
+          await store.put('damages', null, { ...v, qty: Number(v.qty), date: C.today(), status: 'Pendente', reportedBy: me.id, reportedByName: me.name });
+          toast('Avaria registrada.', 'ok');
+        }, 'Registrar');
+      }
+
+      function checkoutForm(b) {
+        openDialog('Encerrar uso (Check-out)', `
+          <label>Observação de devolução (opcional)<input name="note" maxlength="200" placeholder="Ex.: tudo conferido"></label>
+          <label><input type="checkbox" name="damaged">Algum equipamento apresentou problema</label>`,
+        async v => {
+          await store.put('bookings', b.id, { status: 'concluido', checkoutNote: v.note.trim() });
+          toast('Check-out concluído.', 'ok');
+          if (v.damaged) setTimeout(() => damageForm({ spaceId: b.spaceId }), 0);
+        }, 'Concluir');
+      }
+
+      function spaceForm(sp) {
+        const inv = sp?.inventory || {};
+        const types = Object.keys(C.EQUIPMENT).filter(k => k !== 'outro');
+        openDialog(sp ? 'Editar espaço e quantidades' : 'Novo espaço', `
+          <label>Nome<input name="name" maxlength="60" required value="${e(sp?.name)}"></label>
+          <label>Descrição<input name="category" maxlength="80" value="${e(sp?.category)}"></label>
+          <label><input type="checkbox" name="mobile"${sp?.mobile ? ' checked' : ''}>Kit móvel (pede a quantidade de tablets)</label>
+          <div class="grid">${types.map(k => `<label>${C.EQUIPMENT[k]}<input type="number" name="${k}" min="0" max="999" step="1" value="${e(inv[k] || 0)}"></label>`).join('')}</div>
+          ${sp ? `<p style="margin-bottom:12px">${btn('space-delete', 'Excluir espaço', sp.id, 'small danger')}</p>` : ''}`,
+        async v => {
+          await store.put('spaces', sp?.id || 'e' + Date.now().toString(36), {
+            name: v.name.trim(),
+            category: v.category.trim(),
+            mobile: !!v.mobile,
+            blocked: sp?.blocked || false,
+            inventory: Object.fromEntries(types.map(k => [k, Number(v[k]) || 0]))
+          });
+          toast('Espaço salvo.', 'ok');
+        });
+      }
+
+      function settingsForm() {
+        const s = settings();
+        openDialog('Configurações da Escola', `
+          <label>Nome da escola<input name="schoolName" maxlength="100" required value="${e(s.schoolName)}"></label>
+          <label>Horários (um por linha: início;fim;nome)<textarea name="slots" rows="7">${e(slots().map(x => `${x.start};${x.end};${x.label}`).join('\n'))}</textarea></label>
+          <label>Disciplinas (uma por linha)<textarea name="subjects" rows="5">${e(s.subjects.join('\n'))}</textarea></label>
+          <label>Feriados e recessos (um por linha: AAAA-MM-DD;motivo)<textarea name="holidays" rows="3">${e(s.holidays.map(h => `${h.date};${h.name}`).join('\n'))}</textarea></label>
+          <label>Antecedência máxima para professores (dias)<input type="number" name="maxAdvanceDays" min="1" max="365" required value="${e(s.maxAdvanceDays)}"></label>
+          <label><input type="checkbox" name="saturday"${s.saturday ? ' checked' : ''}>Permitir reservas aos sábados</label>`,
+        async v => {
+          const lines = t => t.split('\n').map(x => x.trim()).filter(Boolean);
+          const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+          const newSlots = [];
+          for (const line of lines(v.slots)) {
+            const [start, end, label] = line.split(';').map(x => x?.trim());
+            if (!time.test(start) || !time.test(end) || end <= start) { toast(`Horário inválido: ${line}`, 'bad'); return false; }
+            const id = s.slots.find(x => x.start === start)?.id || 'h' + start.replace(':', '');
+            if (newSlots.some(x => x.start < end && start < x.end)) { toast(`Horários sobrepostos: ${line}`, 'bad'); return false; }
+            newSlots.push({ id, start, end, label: label || start });
+          }
+          if (!newSlots.length) { toast('Informe ao menos um horário.', 'bad'); return false; }
+          const orphan = data.bookings.find(b => b.date >= C.today() && b.status !== 'concluido' && !newSlots.some(x => x.id === b.slotId));
+          if (orphan) { toast(`Há reserva futura às ${orphan.start} (${C.formatBR(orphan.date)}). Cancele antes de remover esse horário.`, 'bad'); return false; }
+          const holidays = [];
+          for (const line of lines(v.holidays)) {
+            const [date, name] = line.split(';').map(x => x?.trim());
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || C.toISO(C.parseISO(date)) !== date) { toast(`Data inválida: ${line}`, 'bad'); return false; }
+            holidays.push({ date, name: name || 'Sem aula' });
+          }
+          await store.put('settings', 'main', {
+            schoolName: v.schoolName.trim(),
+            slots: newSlots,
+            subjects: lines(v.subjects),
+            holidays,
+            maxAdvanceDays: Number(v.maxAdvanceDays),
+            saturday: !!v.saturday
+          });
+          toast('Configurações salvas.', 'ok');
+        });
+      }
+
+      function download(name, content, type) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([content], { type }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+
+      async function share() {
+        const date = ui.tab === 'agenda' ? ui.date : C.today();
+        const list = data.bookings.filter(b => b.date === date).sort((a, b) => a.start.localeCompare(b.start));
+        const text = [
+          `*${settings().schoolName} • ${C.formatBR(date)}*`,
+          '',
+          ...(list.length
+            ? list.map(b => `*${b.start}* ${spaceById(b.spaceId).name}: ${b.teacherName} (${b.className})${b.tabletQty ? ` • ${b.tabletQty} tablets` : ''}`)
+            : ['Nenhuma reserva neste dia.'])
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          toast('Resumo copiado. Cole direto no WhatsApp da escola.', 'ok');
+        } catch {
+          openDialog('Copie o resumo', `<textarea rows="10" readonly>${e(text)}</textarea>`, () => {}, 'Pronto');
+        }
+      }
+
+      async function loadReport() {
+        ui.report = null;
+        if (store.since && ui.from < store.since) {
+          try { ui.report = await store.fetchBookings(ui.from, ui.to); } catch (err) { fail(err); }
+        }
+        render();
+      }
+
+      function printReport() {
+        const s = settings();
+        const rows = reportRows();
+        const used = rows.filter(b => b.status !== 'reservado').length;
+        const teacherFilter = isAdmin() ? ui.teacher : me.id;
+        const myDamages = data.damages.filter(d => teacherFilter === 'all' || d.reportedBy === teacherFilter);
+        const who = !isAdmin() ? me.name : ui.teacher === 'all' ? 'Todos os professores' : data.users.find(u => u.id === ui.teacher)?.name || '';
+
+        const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatório • ${e(s.schoolName)}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; color: #1B2E4B; padding: 28px; max-width: 900px; margin: 0 auto; }
+    .head { border-bottom: 2px solid #0099E5; padding-bottom: 12px; margin-bottom: 18px; }
+    .school { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #007AB8; }
+    h1 { font-size: 20px; margin: 4px 0; }
+    .meta { font-size: 13px; color: #5F6F85; }
+    .stats { display: flex; gap: 12px; margin-bottom: 18px; }
+    .stat { flex: 1; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 14px; }
+    .stat b { font-size: 22px; display: block; }
+    .stat span { font-size: 12px; color: #5F6F85; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border: 1px solid #CBD5E1; padding: 7px 8px; text-align: left; }
+    th { background: #F1F5F9; font-weight: 700; }
+    .sign { margin-top: 42px; display: flex; justify-content: space-between; gap: 32px; }
+    .sign div { flex: 1; border-top: 1px solid #475569; padding-top: 6px; text-align: center; font-size: 12px; }
+    @media print { .no-print { display: none; } body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="background:#E8F5FD;padding:10px 14px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
+    <span style="font-size:13px;font-weight:600">Pronto para imprimir ou salvar em PDF.</span>
+    <button onclick="window.print()" style="background:#007AB8;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">Imprimir / Salvar PDF</button>
+  </div>
+  <div class="head">
+    <div class="school">${e(s.schoolName)}</div>
+    <h1>Relatório Individual de Uso e Equipamentos</h1>
+    <div class="meta">Docente/Filtro: <b>${e(who)}</b> • Período: ${C.formatBR(ui.from)} a ${C.formatBR(ui.to)} • Emitido em ${C.formatBR(C.today())}</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>${rows.length}</b><span>Usos / reservas no período</span></div>
+    <div class="stat"><b>${used}</b><span>Com check-in confirmado</span></div>
+    <div class="stat"><b>${myDamages.length}</b><span>Ocorrências / avarias vinculadas</span></div>
+  </div>
+  <table>
+    <thead><tr><th>Data</th><th>Horário</th><th>Espaço / Kit</th><th>Disciplina e Turma</th><th>Professor</th><th>Situação</th></tr></thead>
+    <tbody>
+      ${rows.map(b => `<tr>
+        <td>${C.formatBR(b.date)}</td>
+        <td>${e(b.start)} às ${e(b.end)}</td>
+        <td>${e(spaceById(b.spaceId).name)}${b.tabletQty ? ` (${e(b.tabletQty)} tablets)` : ''}</td>
+        <td>${e(b.subject)} (${e(b.className)})</td>
+        <td>${e(b.teacherName)}</td>
+        <td>${e({ reservado: 'Reservado', em_uso: 'Em uso', concluido: 'Concluído' }[b.status] || b.status)}</td>
+      </tr>`).join('') || '<tr><td colspan="6">Nenhum registro encontrado no período.</td></tr>'}
+    </tbody>
+  </table>
+  <div class="sign">
+    <div>Assinatura do(a) Professor(a)</div>
+    <div>Visto da Direção / Coordenação</div>
+  </div>
+  <div style="margin-top:24px;text-align:center;font-size:11px;color:#64748B">Site desenvolvido por Kaio Daniel de Souza da Costa</div>
+  <script>setTimeout(() => { try { window.print(); } catch(e) {} }, 300);<\/script>
+</body>
+</html>`;
+
+        const win = window.open('', '_blank');
+        if (win) {
+          win.document.open();
+          win.document.write(html);
+          win.document.close();
+          toast('Relatório aberto para impressão / PDF.', 'ok');
+        } else {
+          download(`relatorio_${who.toLowerCase().replace(/\s+/g, '_')}_${ui.from}.html`, html, 'text/html;charset=utf-8');
+          toast('Relatório baixado! Abra o arquivo para imprimir ou salvar em PDF.', 'ok');
+        }
+      }
+
+      const byId = (col, id) => data[col].find(x => x.id === id);
+
+      const actions = {
+        tab: el => { ui.tab = el.dataset.id; ui.space = 'all'; render(); window.scrollTo(0, 0); if (ui.tab === 'relatorio') loadReport(); },
+        close: () => dlg.close(),
+        signout: () => store.signOut().catch(fail),
+        profile: () => openDialog('Meu perfil', `<label>Nome exibido<input name="name" maxlength="80" required value="${e(me.name)}"></label>
+          <label>Disciplina<input name="subject" maxlength="60" value="${e(me.subject)}"></label>`,
+          v => store.put('users', me.id, { name: v.name.trim(), subject: v.subject.trim() })),
+        book: el => bookingForm({ date: el.dataset.date, slot: el.dataset.slot, space: el.dataset.space }),
+        cancel: el => {
+          const b = byId('bookings', el.dataset.id);
+          if (!b) return;
+          confirmDialog('Cancelar reserva?', `${spaceById(b.spaceId).name}, ${C.formatBR(b.date)} às ${b.start} • ${b.className} (${b.teacherName}).`,
+            async () => { await store.remove('bookings', b.id); toast('Reserva cancelada.'); }, 'Cancelar reserva');
+        },
+        checkin: el => store.put('bookings', el.dataset.id, { status: 'em_uso' }).then(() => toast('Check-in feito.', 'ok')).catch(fail),
+        checkout: el => { const b = byId('bookings', el.dataset.id); if (b) checkoutForm(b); },
+        damage: () => damageForm(),
+        'damage-status': el => {
+          const d = byId('damages', el.dataset.id);
+          openDialog('Situação da avaria', `<label>Situação<select name="status">${['Pendente', 'Em Reparo', 'Resolvido'].map(x => option(x, x, d.status)).join('')}</select></label>
+            <label>Retorno / providência<input name="resolution" maxlength="200" value="${e(d.resolution)}"></label>`,
+            v => store.put('damages', d.id, v));
+        },
+        day: el => { ui.date = el.dataset.id; render(); },
+        shift: el => { ui.date = C.addDays(ui.date, Number(el.dataset.id)); render(); },
+        today: () => { ui.date = C.today(); render(); },
+        share,
+        print: printReport,
+        csv: () => download(`reservas_${ui.from}_${ui.to}.csv`, C.toCSV([
+          ['Data', 'Início', 'Fim', 'Espaço', 'Disciplina', 'Turma', 'Professor', 'Tablets', 'Situação', 'Observações'],
+          ...reportRows().map(b => [C.formatBR(b.date), b.start, b.end, spaceById(b.spaceId).name, b.subject, b.className, b.teacherName, b.tabletQty, b.status, b.notes])
+        ]), 'text/csv;charset=utf-8'),
+        'space-edit': el => spaceForm(byId('spaces', el.dataset.id)),
+        'space-block': el => {
+          const sp = byId('spaces', el.dataset.id);
+          if (sp.blocked) return store.put('spaces', sp.id, { blocked: false, blockReason: '' }).catch(fail);
+          const affected = data.bookings.filter(b => b.spaceId === sp.id && b.date >= C.today() && b.status === 'reservado').length;
+          openDialog(`Interditar ${sp.name}`, `${affected ? `<div class="alert">Há ${affected} reserva(s) futura(s). Elas continuam na agenda: avise os professores.</div>` : ''}
+            <label>Motivo<input name="reason" maxlength="120" required></label>`,
+            v => store.put('spaces', sp.id, { blocked: true, blockReason: v.reason.trim() }), 'Interditar');
+        },
+        'space-delete': el => {
+          const sp = byId('spaces', el.dataset.id);
+          if (data.bookings.some(b => b.spaceId === sp.id && b.date >= C.today())) return toast('Cancele as reservas futuras antes de excluir.', 'bad');
+          confirmDialog('Excluir espaço?', `${sp.name} deixará de aparecer na agenda.`, () => store.remove('spaces', sp.id), 'Excluir');
+        },
+        seed: async () => {
+          try {
+            for (const { id, ...sp } of C.DEFAULT_SPACES) await store.put('spaces', id, sp);
+            await store.put('settings', 'main', { ...C.DEFAULT_SETTINGS, schoolName: CFG.defaultSchoolName });
+          } catch (err) { fail(err); }
+        },
+        settings: settingsForm,
+        backup: async () => {
+          try {
+            const bookings = await store.fetchBookings('2000-01-01', '2999-12-31');
+            download(`edulab_backup_${C.today()}.json`, JSON.stringify({ ...data, bookings }, null, 2), 'application/json');
+          } catch (err) { fail(err); }
+        },
+        reset: () => confirmDialog('Restaurar dados locais?', 'Os dados locais deste aparelho serão restaurados ao padrão.', () => store.reset(), 'Restaurar')
+      };
+
+      document.addEventListener('click', ev => {
+        const el = ev.target.closest('[data-action]');
+        if (el) actions[el.dataset.action]?.(el);
+      });
+
+      document.addEventListener('change', ev => {
+        const el = ev.target.closest('[data-change]');
+        if (!el) return;
+        const v = el.value;
+        const kind = el.dataset.change;
+        if (kind === 'role') return store.put('users', el.dataset.id, { role: v }).then(() => toast('Acesso atualizado.', 'ok')).catch(fail);
+        if (!v) return;
+        ui[kind === 'damage-filter' ? 'damageFilter' : kind] = v;
+        if (kind === 'from' || kind === 'to') loadReport(); else render();
+      });
+
+      let day = C.today();
+      setInterval(() => {
+        if (day !== C.today()) { if (ui.date === day) ui.date = C.today(); day = C.today(); }
+        if (me && !dlg.open && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) render();
+      }, 60000);
+
+      store.init(
+        next => {
+          data = next;
+          if (!me) return;
+          const fresh = data.users.find(u => u.id === me.id);
+          if (fresh) me = { ...fresh, role: C.roleOf(fresh, CFG.adminEmail) };
+          render();
+        },
+        user => {
+          if (me?.id !== user?.id) { dlg.close(); ui.tab = 'hoje'; ui.space = 'all'; ui.teacher = 'all'; ui.report = null; }
+          me = user && { ...user, role: C.roleOf(user, CFG.adminEmail) };
+          render();
+        },
+        fail
+      ).catch(err => {
+        console.error(err);
+        app.innerHTML = '<p class="loading">Não foi possível conectar. Verifique a internet e recarregue.</p>';
+      });
+    })();
+  </script>
+</body>
+</html>
