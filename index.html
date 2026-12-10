@@ -3,87 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0099E5">
-  <title>EduLab Agenda • Colégio Estadual Ivone Soares Castanharo</title>
+  <meta name="theme-color" content="#0088CC">
+  <title>EduLab Agenda - Colégio Estadual Ivone Soares Castanharo</title>
   <style>
     :root {
-      --sky: #0099E5;
-      --sky-d: #007AB8;
-      --navy: #1B2E4B;
-      --navy-deep: #0F1E36;
-      --bg: #F2F5F9;
-      --card: #FFFFFF;
-      --line: #DFE5ED;
-      --mut: #5F6F85;
-      --ok: #047857;
-      --ok-bg: #ECFDF5;
-      --bad: #BE123C;
-      --bad-bg: #FFF1F2;
-      --warn: #92400E;
-      --warn-bg: #FFFBEB;
-      --info-bg: #E8F5FD;
+      /* Paleta limpa sem branco puro (#fff) nem preto puro (#000) */
+      --bg: #F6F7F9;
+      --surface: #FCFCFD;
+      --surface-alt: #EFF2F6;
+      --ink: #162238;
+      --ink-soft: #5A677D;
+      --line: #E1E6EE;
+      /* Cor única de destaque para botões principais */
+      --accent: #0088CC;
+      --accent-hover: #0074AD;
+      /* Estados semânticos discretos */
+      --ok: #15803D;
+      --ok-bg: #ECFDF3;
+      --bad: #B91C1C;
+      --bad-bg: #FEF2F2;
+      --warn: #A16207;
+      --warn-bg: #FEFCE8;
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--navy);
-      font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     h1, h2, h3, p { margin: 0; }
     button, input, select, textarea { font: inherit; color: inherit; }
-    button { cursor: pointer; transition: all 0.16s ease; }
-    :focus-visible { outline: 3px solid #7DD3FC; outline-offset: 2px; }
-    .loading { padding: 48px 16px; text-align: center; }
+    button { cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .loading { padding: 48px 16px; text-align: center; color: var(--ink-soft); }
 
-    /* Shell Principal */
-    .shell { max-width: 1120px; margin: 0 auto; padding: 0 12px 96px; }
+    /* Estrutura Principal */
+    .shell { max-width: 1040px; margin: 0 auto; padding: 0 16px 96px; }
+
     header {
-      background: linear-gradient(155deg, var(--sky) 0%, #0B7EC8 45%, #163A63 100%);
-      color: #fff;
-      border-radius: 0 0 26px 26px;
-      margin: 0 -12px 16px;
-      padding: 18px 18px 20px;
-      box-shadow: 0 8px 24px rgba(15, 30, 54, 0.12);
+      padding: 20px 0 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
     }
-    header .top { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    header h1 { font-size: 1.4rem; letter-spacing: -0.02em; }
-    header p { opacity: 0.92; font-size: 0.85rem; margin-top: 2px; }
+    header .top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
     .brand-row { display: flex; align-items: center; gap: 12px; }
-    .school-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: #fff;
-      padding: 4px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    .school-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
-    .school-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .site-footer {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--mut);
-      padding: 20px 12px 10px;
-      font-weight: 600;
-    }
+    header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    header p { color: var(--ink-soft); font-size: 0.84rem; margin-top: 2px; }
 
-    /* Navegação Responsiva */
+    /* Navegação Inferior (Mobile) e Superior (Desktop) */
     nav {
       position: fixed;
       bottom: 0;
@@ -91,222 +78,343 @@
       right: 0;
       z-index: 10;
       display: flex;
-      background: #fff;
+      background: var(--surface);
       border-top: 1px solid var(--line);
-      padding: 6px;
-      box-shadow: 0 -4px 16px rgba(15, 30, 54, 0.06);
+      padding: 6px 8px;
     }
     nav button {
       flex: 1;
       border: 0;
       background: none;
       padding: 9px 4px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--mut);
-      position: relative;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
     }
-    nav button[aria-current=page] { background: var(--info-bg); color: var(--sky-d); }
+    nav button[aria-current=page] {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 700;
+    }
     .badge {
       display: inline-block;
       min-width: 18px;
       margin-left: 4px;
       padding: 0 5px;
       border-radius: 9px;
-      background: #F59E0B;
-      color: #000;
+      background: var(--ink);
+      color: var(--surface);
       font-size: 0.7rem;
-      font-weight: 800;
+      font-weight: 700;
     }
     @media (min-width: 800px) {
       nav {
         position: static;
         border: 1px solid var(--line);
-        border-radius: 16px;
-        margin-bottom: 16px;
-        box-shadow: none;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        padding: 4px;
       }
-      header { margin: 14px 0 16px; border-radius: 26px; padding: 22px 24px; }
-      .shell { padding-bottom: 36px; }
+      .shell { padding-bottom: 40px; }
     }
 
-    /* Cards & Grids */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03);
-    }
-    .card h2 { font-size: 1.08rem; margin-bottom: 12px; letter-spacing: -0.01em; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .between { justify-content: space-between; }
-    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-    .muted { color: var(--mut); font-size: 0.84rem; }
-    .stat {
+    /* Blocos e Superfícies Limpas */
+    .section {
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 14px;
-      background: #FAFCFF;
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    .stat b { display: block; font-size: 1.7rem; line-height: 1.1; margin-bottom: 4px; color: var(--navy); }
-    .stat.ok b { color: var(--ok); }
-    .stat.sky b { color: var(--sky-d); }
-    .stat.bad b { color: var(--bad); }
+    .section-plain {
+      padding: 8px 0 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .section-plain:last-of-type { border-bottom: 0; }
+    h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .between { justify-content: space-between; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+    .muted { color: var(--ink-soft); font-size: 0.84rem; }
+
+    /* Indicadores: número grande primeiro, rótulo embaixo */
+    .stat {
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .stat b {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
 
     /* Botões */
     .btn {
       border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 12px;
+      background: var(--surface);
+      border-radius: 10px;
       padding: 8px 14px;
-      font-weight: 700;
+      font-weight: 600;
       min-height: 40px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
-    .btn:hover { border-color: var(--sky); background: #F8FCFF; }
-    .btn.primary { background: var(--sky-d); border-color: var(--sky-d); color: #fff; }
-    .btn.primary:hover { background: var(--sky); }
-    .btn.danger { color: var(--bad); border-color: #FECDD3; background: #FFF8F9; }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+      font-weight: 700;
+    }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.danger { color: var(--bad); border-color: #FECACA; background: var(--surface); }
     .btn.danger:hover { background: var(--bad-bg); }
-    .btn.ghost { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
-    .btn.ghost:hover { background: rgba(255, 255, 255, 0.26); }
-    .btn.small { padding: 4px 10px; min-height: 32px; font-size: 0.8rem; border-radius: 10px; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.small { padding: 4px 10px; min-height: 32px; font-size: 0.8rem; border-radius: 8px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Inputs */
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--mut); margin-bottom: 10px; }
+    /* Campos de Formulário */
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 10px; }
     input, select, textarea {
       width: 100%;
       border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 12px;
+      background: var(--surface);
+      border-radius: 10px;
       padding: 10px 12px;
       margin-top: 4px;
-      color: var(--navy);
+      color: var(--ink);
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: none; }
     input[type=checkbox], input[type=radio] { width: auto; margin: 0 6px 0 0; }
     .row > input, .row > select { width: auto; margin: 0; }
     .row label { margin: 0; }
 
-    /* Tags & Células da Grade */
-    .tag { display: inline-block; border-radius: 8px; padding: 2px 8px; font-size: 0.73rem; font-weight: 700; background: #EEF2F7; }
+    /* Tags e Grade de Horários */
+    .tag { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 0.73rem; font-weight: 600; background: var(--surface-alt); color: var(--ink); }
     .tag.ok { background: var(--ok-bg); color: var(--ok); }
     .tag.bad { background: var(--bad-bg); color: var(--bad); }
     .tag.warn { background: var(--warn-bg); color: var(--warn); }
-    .tag.info { background: var(--info-bg); color: var(--sky-d); }
 
-    .slot { display: grid; grid-template-columns: 64px 1fr; gap: 12px; margin-bottom: 16px; }
-    .slot time { font-weight: 800; text-align: right; font-size: 0.92rem; }
-    .slot time small { display: block; font-weight: 600; color: var(--mut); font-size: 0.75rem; }
-    .cells { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); }
+    .slot { display: grid; grid-template-columns: 60px 1fr; gap: 12px; margin-bottom: 18px; }
+    .slot time { font-weight: 700; text-align: right; font-size: 0.92rem; padding-top: 4px; }
+    .slot time small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 0.75rem; }
+    .cells { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
     .cell {
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px;
-      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--surface);
       min-width: 0;
       overflow-wrap: anywhere;
     }
-    .cell.free { border: 1.5px solid #A7F3D0; background: #F4FBF8; }
-    .cell.mine { border: 2px solid var(--sky); background: var(--info-bg); }
-    .cell.off { background: #F8FAFC; color: var(--mut); }
+    .cell.free { background: var(--surface); }
+    .cell.mine { border: 1.5px solid var(--ink); background: var(--surface); }
+    .cell.off { background: var(--surface-alt); color: var(--ink-soft); }
 
     /* Seletor de Dias */
     .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0; }
-    .days button { border: 0; background: none; border-radius: 14px; padding: 8px 0; font-weight: 800; }
-    .days button:hover { background: #F1F5F9; }
-    .days button small { display: block; font-weight: 600; color: var(--mut); font-size: 0.74rem; }
-    .days button[aria-pressed=true] { background: var(--navy); color: #fff; }
-    .days button[aria-pressed=true] small { color: #BAE6FD; }
+    .days button { border: 0; background: none; border-radius: 10px; padding: 8px 0; font-weight: 700; }
+    .days button:hover { background: var(--surface-alt); }
+    .days button small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 0.74rem; }
+    .days button[aria-pressed=true] { background: var(--ink); color: var(--surface); }
+    .days button[aria-pressed=true] small { color: var(--line); }
 
     /* Tabelas e Listas */
     .table { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { font-size: 0.75rem; text-transform: uppercase; color: var(--mut); }
-    .item { border-bottom: 1px solid var(--line); padding: 11px 0; overflow-wrap: anywhere; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.76rem; color: var(--ink-soft); font-weight: 600; }
+    .item { border-bottom: 1px solid var(--line); padding: 12px 0; overflow-wrap: anywhere; }
     .item:last-child { border: 0; }
 
     /* Diálogos */
     dialog {
-      border: 0;
-      border-radius: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
       padding: 0;
-      width: min(540px, calc(100vw - 20px));
+      width: min(520px, calc(100vw - 20px));
       max-height: 92vh;
-      color: var(--navy);
-      box-shadow: 0 24px 48px rgba(15, 30, 54, 0.25);
+      background: var(--surface);
+      color: var(--ink);
     }
-    dialog::backdrop { background: rgba(15, 30, 54, 0.65); backdrop-filter: blur(2px); }
+    dialog::backdrop { background: rgba(22, 34, 56, 0.55); }
     dialog form { padding: 20px; }
-    dialog h2 { margin-bottom: 14px; font-size: 1.15rem; }
-    .alert { background: var(--warn-bg); color: var(--warn); border: 1px solid #FDE68A; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.86rem; }
+    dialog h2 { margin-bottom: 14px; font-size: 1.1rem; }
+    .alert { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.85rem; }
     .alert:empty { display: none; }
 
     /* Toasts */
     #toasts { position: fixed; top: 12px; right: 12px; left: 12px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
-    .toast { background: var(--navy); color: #fff; padding: 10px 14px; border-radius: 12px; max-width: 440px; box-shadow: 0 8px 24px #0003; font-weight: 600; font-size: 0.88rem; overflow-wrap: anywhere; }
-    dialog .toast { margin-bottom: 10px; box-shadow: none; }
+    .toast { background: var(--ink); color: var(--surface); padding: 10px 14px; border-radius: 10px; max-width: 440px; font-weight: 600; font-size: 0.86rem; overflow-wrap: anywhere; }
+    dialog .toast { margin-bottom: 10px; }
     .toast.ok { background: var(--ok); }
     .toast.bad { background: var(--bad); }
 
-    /* Login */
-    .login { max-width: 480px; padding-top: 32px; }
-    .login-hero {
-      background: linear-gradient(145deg, var(--navy-deep), var(--navy) 55%, var(--sky-d));
-      color: #fff;
-      border-radius: 24px;
-      padding: 24px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(15, 30, 54, 0.16);
+    /* Tela de Login */
+    .login-screen {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
     }
-    .login-hero h1 { font-size: 1.6rem; margin-top: 4px; }
-    .login-hero p { color: #CBD5E1; font-size: 0.9rem; margin-top: 8px; }
-    fieldset { border: 0; padding: 0; margin: 14px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    legend { font-weight: 700; margin-bottom: 6px; font-size: 0.85rem; }
-    .choice {
+    .login-art {
+      position: relative;
+      height: 44dvh;
+      min-height: 270px;
+      background: linear-gradient(180deg, #E8EEF5 0%, #D4E1EE 60%, #162238 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      color: var(--surface);
+    }
+    .login-art svg.landscape {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .login-brand {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .login-brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 6px;
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--navy);
-      cursor: pointer;
+      flex-shrink: 0;
     }
-    .choice:has(:checked) { border-color: var(--sky); background: var(--info-bg); }
-    .google-btn {
-      width: 100%;
-      background: #fff;
-      color: #1F2937;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 14px;
-      padding: 12px 16px;
+    .login-brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--surface);
+    }
+    .login-brand p {
+      font-size: 0.85rem;
+      color: #D6E0EC;
+      margin-top: 2px;
+    }
+
+    .login-bottom {
+      padding: 24px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .btn-wrap { position: relative; width: 100%; }
+    .last-used-badge {
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-size: 0.7rem;
       font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .login-main-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
       font-size: 0.96rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 2px 6px rgba(15, 30, 54, 0.06);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: var(--surface);
     }
-    .google-btn:hover { background: #F8FAFC; border-color: var(--sky); }
+    .login-main-btn:hover { background: var(--accent-hover); }
+    .login-secondary-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .login-secondary-btn:hover { background: var(--surface-alt); }
+    .login-link-btn {
+      background: none;
+      border: 0;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px;
+      text-align: center;
+    }
+    .login-link-btn:hover { text-decoration: underline; }
 
-    /* Impressão */
+    .email-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .email-drawer[hidden] { display: none; }
+
+    .login-legal {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .site-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      padding: 16px 12px 8px;
+    }
+
     @media print {
       nav, header, .no-print, #toasts { display: none !important; }
       body { background: #fff; }
-      .card { break-inside: auto; border-color: #999; box-shadow: none; }
+      .section { border-color: #999; }
       tr { break-inside: avoid; }
       .print { display: block !important; }
     }
@@ -314,13 +422,13 @@
   </style>
 </head>
 <body>
-  <div id="app"><p class="loading">Carregando EduLab Agenda…</p></div>
+  <div id="app"><p class="loading">Carregando EduLab Agenda...</p></div>
   <div id="toasts" aria-live="polite"></div>
   <dialog id="dialog"></dialog>
 
   <script>
     // =========================================================================
-    // 1. CONFIGURAÇÃO DO PROJETO FIREBASE E COLÉGIO
+    // 1. CONFIGURAÇÃO DO FIREBASE E DO COLÉGIO
     // =========================================================================
     window.EDULAB_CONFIG = {
       firebase: {
@@ -333,11 +441,12 @@
         measurementId: "G-82GNMEB45L"
       },
       adminEmail: "kaio.souza.costa@escola.pr.gov.br",
-      defaultSchoolName: "Colégio Estadual Ivone Soares Castanharo"
+      defaultSchoolName: "Colégio Estadual Ivone Soares Castanharo",
+      webPushVapidKey: "BLzq4CihPW3NwW78XtCF3KvRtMwnbzTZAVgPyFpNtpmp-ybrJBR2HCtLYrmkDEajyiryem181qLs2v70P8QYlzk"
     };
 
     // =========================================================================
-    // 2. REGRAS DE NEGÓCIO PURAS
+    // 2. REGRAS DE NEGÓCIO E UTILITÁRIOS
     // =========================================================================
     (function () {
       'use strict';
@@ -362,7 +471,7 @@
         teclados: 'Teclados',
         mouses: 'Mouses',
         fones: 'Fones',
-        outro: 'Outro (projetor, cabo, controle...)'
+        outro: 'Outro (projetor, cabo, controle)'
       };
 
       function available(space, damages, type) {
@@ -457,7 +566,7 @@
         if (!isEscolaEmail(email)) return 'Acesso permitido somente com e-mail institucional (@escola).';
         const isAdminEmail = email === adminEmail.toLowerCase();
         if (choice === 'admin' && !isAdminEmail) return 'Este e-mail não é o do administrador.';
-        if (choice === 'professor' && isAdminEmail) return 'Este e-mail é o do administrador. Escolha "Administrador".';
+        if (choice === 'professor' && isAdminEmail) return 'Este e-mail é o do administrador. Use o acesso de Administrador.';
         return null;
       }
 
@@ -469,7 +578,7 @@
     })();
 
     // =========================================================================
-    // 3. CAMADA DE DADOS (Firebase Firestore + fallback local em preview)
+    // 3. CAMADA DE DADOS (Firebase Firestore + Analytics + fallback em preview)
     // =========================================================================
     (function () {
       'use strict';
@@ -480,7 +589,7 @@
       const empty = () => ({ users: [], spaces: [], bookings: [], damages: [], settings: [] });
 
       function demoStore(config) {
-        const KEY = 'edulab_ivone_escola_v1';
+        const KEY = 'edulab_ivone_escola_v2';
         let session, db, emit;
 
         function seed() {
@@ -616,10 +725,15 @@
           mode: 'escola',
           since: C.addDays(C.today(), -60),
           async init(onData, onAuth, onError) {
-            const [app, a, f] = await Promise.all(['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js']
-              .map(file => import(BASE + file)));
+            const [app, a, f, an] = await Promise.all([
+              'firebase-app.js',
+              'firebase-auth.js',
+              'firebase-firestore.js',
+              'firebase-analytics.js'
+            ].map(file => import(BASE + file)));
             A = a; F = f;
             const fb = app.initializeApp(config.firebase);
+            try { if (config.firebase.measurementId) an.getAnalytics(fb); } catch {}
             auth = A.getAuth(fb);
             db = F.initializeFirestore(fb, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
 
@@ -638,7 +752,7 @@
               data = empty();
               if (!user || (expected && user.email.toLowerCase() !== expected)) return onAuth(null);
               try {
-                const email = user.email.toLowerCase();
+                const email = (user.email || '').toLowerCase();
                 if (!C.isEscolaEmail(email)) {
                   await this.signOut();
                   return onAuth(null);
@@ -667,23 +781,33 @@
               } catch (e) { onError(e); }
             });
           },
-          signIn(email) {
-            if (!C.isEscolaEmail(email)) {
+          signIn(email, providerType = 'google') {
+            if (email && !C.isEscolaEmail(email)) {
               return Promise.reject(new Error('Acesso permitido somente com e-mail institucional (@escola).'));
             }
-            expected = email;
-            const provider = new A.GoogleAuthProvider();
-            provider.setCustomParameters({ login_hint: email, prompt: 'select_account' });
+            expected = email || null;
+            const provider = providerType === 'apple'
+              ? new A.OAuthProvider('apple.com')
+              : new A.GoogleAuthProvider();
+            if (providerType === 'apple') {
+              provider.addScope('email');
+              provider.addScope('name');
+              provider.setCustomParameters({ locale: 'pt_BR' });
+            } else {
+              const params = { prompt: 'select_account', hd: 'escola.pr.gov.br' };
+              if (email) params.login_hint = email;
+              provider.setCustomParameters(params);
+            }
             return A.signInWithPopup(auth, provider).then(async result => {
               expected = null;
               const got = (result.user.email || '').toLowerCase();
               if (!C.isEscolaEmail(got)) {
                 await this.signOut();
-                throw new Error('Use uma conta Google institucional (@escola).');
+                throw new Error('Use uma conta institucional (@escola).');
               }
-              if (got !== email) {
+              if (email && got !== email) {
                 await this.signOut();
-                throw new Error(`Você escolheu outra conta Google. Entre com ${email}.`);
+                throw new Error(`Você escolheu outra conta. Entre com ${email}.`);
               }
             }).catch(err => { expected = null; throw err; });
           },
@@ -744,7 +868,8 @@
         to: C.today().slice(0, 4) + '-12-31',
         teacher: 'all',
         report: null,
-        damageFilter: 'abertas'
+        damageFilter: 'abertas',
+        emailOpen: false
       };
 
       const settings = () => ({ ...C.DEFAULT_SETTINGS, ...data.settings.find(s => s.id === 'main') });
@@ -753,21 +878,24 @@
       const spaceById = id => data.spaces.find(s => s.id === id) || { id, name: 'Espaço removido', inventory: {} };
       const spaces = () => [...data.spaces].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
 
-      const schoolLogoSVG = (size = 40) => `
-        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Colégio Estadual Ivone Soares Castanharo">
-          <path d="M32 4L54 13V30C54 44.5 44.6 55.8 32 60C19.4 55.8 10 44.5 10 30V13L32 4Z" fill="#1B2E4B" stroke="#0099E5" stroke-width="3"/>
-          <path d="M20 25L32 19L44 25L32 31L20 25Z" fill="#38BDF8"/>
-          <path d="M23 32V41C23 41 27.5 44 32 44C36.5 44 41 41 41 41V32L32 36.5L23 32Z" fill="#FFFFFF"/>
-          <circle cx="44" cy="25" r="2" fill="#FBBF24"/>
-          <path d="M44 27V35" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+      const schoolLogoSVG = (size = 34) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Brasão Colégio Estadual Ivone Soares Castanharo">
+          <path d="M32 5L53 14V30C53 44 44 54.5 32 59C20 54.5 11 44 11 30V14L32 5Z" fill="#162238" stroke="#0088CC" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M20 25L32 19L44 25L32 31L20 25Z" fill="#0088CC"/>
+          <path d="M23 32V41C23 41 27.5 44 32 44C36.5 44 41 41 41 41V32L32 36.5L23 32Z" fill="#FCFCFD"/>
         </svg>`;
 
       const googleIconSVG = `
-        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
           <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
           <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
           <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>`;
+
+      const appleIconSVG = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
         </svg>`;
 
       const footerHTML = `<footer class="site-footer">Site desenvolvido por Kaio Daniel de Souza da Costa</footer>`;
@@ -825,8 +953,8 @@
         if (!tabs.some(t => t[0] === ui.tab)) ui.tab = 'hoje';
 
         const account = `<div class="row">
-          <button class="btn ghost small" data-action="profile">Meu perfil</button>
-          ${btn('signout', 'Sair', '', 'ghost small')}
+          <button class="btn small" data-action="profile">Meu perfil</button>
+          ${btn('signout', 'Sair', '', 'small')}
         </div>`;
 
         const views = { hoje: viewToday, agenda: viewAgenda, avarias: viewDamages, relatorio: viewReport, gestao: viewAdmin };
@@ -836,11 +964,10 @@
           <header>
             <div class="top">
               <div class="brand-row">
-                <div class="school-logo">${schoolLogoSVG(38)}</div>
+                <div class="school-mark">${schoolLogoSVG(32)}</div>
                 <div>
-                  <span class="school-pill">${e(s.schoolName)}</span>
                   <h1>Olá, ${e(me.name)}</h1>
-                  <p>${isAdmin() ? 'Administrador Geral' : `Professor(a) • ${e(me.subject || 'Docente')}`} (${e(me.email)})</p>
+                  <p>${e(s.schoolName)} (${isAdmin() ? 'Administrador' : e(me.subject || 'Professor')})</p>
                 </div>
               </div>
               ${account}
@@ -855,55 +982,137 @@
       }
 
       function renderLogin() {
-        const choice = (value, label) => `<label class="choice"><input type="radio" name="choice" value="${value}" required>${label}</label>`;
-        app.innerHTML = `<div class="shell login">
-          <div class="login-hero">
-            <div class="brand-row">
-              <div class="school-logo">${schoolLogoSVG(40)}</div>
+        let lastMethod = 'google';
+        try { lastMethod = localStorage.getItem('edulab_last_login') || 'google'; } catch {}
+
+        app.innerHTML = `<div class="login-screen">
+          <div class="login-art">
+            <svg class="landscape" viewBox="0 0 440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DCE7F3"/>
+                  <stop offset="55%" stop-color="#B9D1E8"/>
+                  <stop offset="100%" stop-color="#4A7096"/>
+                </linearGradient>
+              </defs>
+              <rect width="440" height="340" fill="url(#skyGrad)"/>
+              <circle cx="315" cy="115" r="46" fill="#FCFCFD" opacity="0.85"/>
+              <path d="M0 215 Q110 165 230 205 T440 190 V340 H0 Z" fill="#2A4466"/>
+              <path d="M0 245 Q140 205 270 240 T440 225 V340 H0 Z" fill="#162238"/>
+            </svg>
+
+            <div class="login-brand">
+              <div class="login-brand-mark">${schoolLogoSVG(34)}</div>
               <div>
-                <span class="school-pill">${e(CFG.defaultSchoolName)}</span>
                 <h1>EduLab Agenda</h1>
+                <p>${e(CFG.defaultSchoolName)}</p>
               </div>
             </div>
-            <p>Acesso institucional exclusivo para professores e direção com conta Google <b>@escola</b>.</p>
           </div>
 
-          <form class="card" id="login" novalidate>
-            <fieldset><legend>Perfil de acesso:</legend>${choice('professor', 'Professor')}${choice('admin', 'Administrador')}</fieldset>
-            <label>E-mail institucional (@escola)
+          <div class="login-bottom">
+            <div class="btn-wrap">
+              ${lastMethod === 'google' ? '<span class="last-used-badge">Último usado</span>' : ''}
+              <button type="button" class="login-main-btn" id="btnGoogleLogin">
+                ${googleIconSVG}
+                <span>Continuar com Google (@escola)</span>
+              </button>
+            </div>
+
+            <div class="btn-wrap">
+              ${lastMethod === 'apple' ? '<span class="last-used-badge">Último usado</span>' : ''}
+              <button type="button" class="login-secondary-btn" id="btnAppleLogin">
+                ${appleIconSVG}
+                <span>Continuar com Apple</span>
+              </button>
+            </div>
+
+            <div class="btn-wrap">
+              ${lastMethod === 'admin' ? '<span class="last-used-badge">Último usado</span>' : ''}
+              <button type="button" class="login-secondary-btn" id="btnAdminLogin">
+                <span>Continuar como Administrador</span>
+              </button>
+            </div>
+
+            <button type="button" class="login-link-btn" id="btnToggleEmail">Continuar com e-mail e senha</button>
+
+            <form class="email-drawer" id="emailLoginForm" ${ui.emailOpen ? '' : 'hidden'} novalidate>
               <input type="email" name="email" autocomplete="email" placeholder="seu.nome@escola.pr.gov.br" required>
-            </label>
-            <label>Senha da conta Google (@escola)
-              <input type="password" name="password" autocomplete="current-password" placeholder="Digite sua senha" required>
-            </label>
-            <button type="submit" class="google-btn">
-              ${googleIconSVG}
-              <span>Entrar com o Google (@escola)</span>
-            </button>
-          </form>
-          ${footerHTML}
+              <input type="password" name="password" autocomplete="current-password" placeholder="Senha da conta @escola" required>
+              <button type="submit" class="login-main-btn">Entrar</button>
+            </form>
+
+            <div class="login-legal">
+              Uso exclusivo institucional (@escola) para professores e direção.<br>
+              Privacidade e registros protegidos conforme LGPD escolar.
+              ${footerHTML}
+            </div>
+          </div>
         </div>`;
 
-        $('#login').addEventListener('submit', ev => {
-          ev.preventDefault();
-          const form = ev.target;
-          const email = form.email.value.trim().toLowerCase();
-          const password = form.password.value;
-          const picked = form.elements.choice.value;
-          const problem = picked ? C.loginProblem(email, picked, CFG.adminEmail) : 'Escolha se você é professor ou administrador.';
-          if (problem) return toast(problem, 'bad');
-          if (!password || password.length < 4) return toast('Digite a senha da sua conta Google @escola.', 'bad');
-          store.signIn(email).catch(err => {
+        const handleAuth = (email, methodKey, providerType = 'google') => {
+          try { localStorage.setItem('edulab_last_login', methodKey); } catch {}
+          store.signIn(email, providerType).catch(err => {
             if (err?.message) toast(err.message, 'bad');
             else if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(err?.code)) toast('Login cancelado.');
             else fail(err);
           });
+        };
+
+        $('#btnGoogleLogin').addEventListener('click', () => {
+          if (store.mode === 'demo') {
+            ui.emailOpen = true;
+            renderLogin();
+            const inp = $('#emailLoginForm input[name="email"]');
+            if (inp) { inp.value = 'marcos.silva@escola.pr.gov.br'; inp.focus(); }
+            toast('Informe seu e-mail @escola para confirmar a sessão.');
+          } else {
+            handleAuth('', 'google', 'google');
+          }
+        });
+
+        $('#btnAppleLogin').addEventListener('click', () => {
+          if (store.mode === 'demo') {
+            ui.emailOpen = true;
+            renderLogin();
+            const inp = $('#emailLoginForm input[name="email"]');
+            if (inp) { inp.value = 'marcos.silva@escola.pr.gov.br'; inp.focus(); }
+            toast('Confirme seu e-mail @escola para entrar com Apple.');
+          } else {
+            handleAuth('', 'apple', 'apple');
+          }
+        });
+
+        $('#btnAdminLogin').addEventListener('click', () => {
+          if (store.mode === 'demo') {
+            ui.emailOpen = true;
+            renderLogin();
+            const inp = $('#emailLoginForm input[name="email"]');
+            if (inp) { inp.value = CFG.adminEmail; inp.focus(); }
+          } else {
+            handleAuth(CFG.adminEmail, 'admin', 'google');
+          }
+        });
+
+        $('#btnToggleEmail').addEventListener('click', () => {
+          ui.emailOpen = !ui.emailOpen;
+          renderLogin();
+        });
+
+        $('#emailLoginForm').addEventListener('submit', ev => {
+          ev.preventDefault();
+          const form = ev.target;
+          const email = form.email.value.trim().toLowerCase();
+          const password = form.password.value;
+          if (!C.isEscolaEmail(email)) return toast('Acesso permitido somente com e-mail institucional (@escola).', 'bad');
+          if (!password || password.length < 4) return toast('Digite a senha da sua conta institucional.', 'bad');
+          handleAuth(email, email === CFG.adminEmail.toLowerCase() ? 'admin' : 'google', 'google');
         });
       }
 
       function renderWaiting() {
         const off = me.role === 'inativo';
-        app.innerHTML = `<div class="shell"><div class="card" style="margin-top:60px;text-align:center">
+        app.innerHTML = `<div class="shell"><div class="section" style="margin-top:60px;text-align:center">
           <h2>${off ? 'Acesso desativado' : 'Aguardando aprovação da direção'}</h2>
           <p class="muted" style="margin-top:8px">${off ? 'Fale com a direção da escola.' : `Seu cadastro (${e(me.email)}) foi enviado. O administrador precisa liberar o seu acesso.`}</p><br>
           ${btn('signout', 'Sair')}
@@ -913,7 +1122,7 @@
       function bookingCell(b) {
         const mine = b.teacherId === me.id;
         const can = mine || isAdmin();
-        const status = { reservado: ['Reservado', 'warn'], em_uso: ['Em uso', 'info'], concluido: ['Concluído', 'ok'] }[b.status] || ['Reservado', 'warn'];
+        const status = { reservado: ['Reservado', 'warn'], em_uso: ['Em uso', ''], concluido: ['Concluído', 'ok'] }[b.status] || ['Reservado', 'warn'];
         let actions = '';
         if (can && b.status === 'reservado') {
           if (b.date === C.today()) actions += btn('checkin', 'Check-in', b.id, 'small primary');
@@ -924,7 +1133,7 @@
         return `<div class="cell ${mine ? 'mine' : ''}">
           <div class="row between"><b>${e(spaceById(b.spaceId).name)}</b><span class="tag ${status[1]}">${status[0]}</span></div>
           <div style="margin-top:4px;font-weight:600">${e(b.subject)} (${e(b.className)})</div>
-          <div class="muted">${e(b.teacherName)}${b.tabletQty ? ` • ${e(b.tabletQty)} tablets p/ sala` : ''}</div>
+          <div class="muted">${e(b.teacherName)}${b.tabletQty ? ` (${e(b.tabletQty)} tablets p/ sala)` : ''}</div>
           ${b.notes ? `<div class="muted" style="margin-top:2px">${e(b.notes)}</div>` : ''}
           ${b.checkoutNote ? `<div class="muted">Devolução: ${e(b.checkoutNote)}</div>` : ''}
           ${actions ? `<div class="row" style="margin-top:8px">${actions}</div>` : ''}
@@ -962,38 +1171,38 @@
         const open = data.damages.filter(d => d.status !== 'Resolvido').length;
 
         return `
-          ${forgotten.length ? `<section class="card" style="border-color:#F59E0B"><h2>Check-out pendente</h2><div class="cells">${forgotten.map(bookingCell).join('')}</div></section>` : ''}
-          <section class="card">
+          ${forgotten.length ? `<section class="section"><h2>Check-out pendente</h2><div class="cells">${forgotten.map(bookingCell).join('')}</div></section>` : ''}
+          <div class="section-plain">
             <div class="grid">
-              <div class="stat sky"><b>${todays.length}</b><span class="muted">reservas hoje</span></div>
-              <div class="stat ok"><b>${freeToday}</b><span class="muted">horários livres hoje</span></div>
-              <div class="stat"><b>${mine.length}</b><span class="muted">minhas próximas aulas</span></div>
-              <div class="stat bad"><b>${open}</b><span class="muted">avarias em aberto</span></div>
+              <div class="stat"><b>${todays.length}</b><span>reservas hoje</span></div>
+              <div class="stat"><b>${freeToday}</b><span>horários livres hoje</span></div>
+              <div class="stat"><b>${mine.length}</b><span>minhas próximas aulas</span></div>
+              <div class="stat"><b>${open}</b><span>avarias em aberto</span></div>
             </div>
             <div class="row" style="margin-top:14px">
-              ${btn('book', '+ Nova reserva', '', 'primary')}
+              ${btn('book', 'Nova reserva', '', 'primary')}
               ${btn('share', 'Copiar resumo para WhatsApp')}
             </div>
-          </section>
+          </div>
 
-          <section class="card">
+          <div class="section-plain">
             <h2>Minhas próximas reservas</h2>
             ${mine.slice(0, 5).map(b => `<div class="item row between">
               <div>
                 <b>${C.formatBR(b.date)} às ${e(b.start)}</b>
-                <div class="muted">${e(spaceById(b.spaceId).name)} • ${e(b.className)}${b.tabletQty ? ` • ${e(b.tabletQty)} tablets` : ''}</div>
+                <div class="muted">${e(spaceById(b.spaceId).name)} (${e(b.className)})${b.tabletQty ? ` com ${e(b.tabletQty)} tablets` : ''}</div>
               </div>
               ${b.status === 'reservado' ? btn('cancel', 'Cancelar', b.id, 'small danger') : btn('checkout', 'Check-out', b.id, 'small primary')}
             </div>`).join('') || '<p class="muted">Você não tem reservas futuras.</p>'}
-          </section>
+          </div>
 
-          <section class="card">
-            <div class="row between" style="margin-bottom:12px">
+          <div class="section-plain">
+            <div class="row between" style="margin-bottom:14px">
               <h2>Aulas de hoje (${C.formatBR(hoje)})</h2>
               ${spaceFilter()}
             </div>
             ${timeline(hoje)}
-          </section>`;
+          </div>`;
       }
 
       function viewAgenda() {
@@ -1001,37 +1210,37 @@
         const names = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
         const month = C.parseISO(ui.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
         const old = store.since && ui.date < store.since;
-        return `<section class="card">
-          <div class="row between">${btn('shift', '‹ Semana', '-7', 'small')}<b style="text-transform:capitalize">${month}</b>${btn('shift', 'Semana ›', '7', 'small')}</div>
+        return `<section class="section">
+          <div class="row between">${btn('shift', 'Semana anterior', '-7', 'small')}<b style="text-transform:capitalize">${month}</b>${btn('shift', 'Próxima semana', '7', 'small')}</div>
           <div class="days">${names.map((n, i) => {
             const d = C.addDays(start, i);
             const count = data.bookings.filter(b => b.date === d).length;
             return `<button data-action="day" data-id="${d}" aria-pressed="${d === ui.date}" aria-label="${C.formatBR(d)}, ${count} reservas">
-              <small>${n}</small>${d.slice(8)}<small>${count || '·'}</small></button>`;
+              <small>${n}</small>${d.slice(8)}<small>${count || ''}</small></button>`;
           }).join('')}</div>
           <div class="row"><input type="date" data-change="date" value="${ui.date}" aria-label="Ir para a data">${btn('today', 'Hoje')}${spaceFilter()}</div>
         </section>
-        <section class="card">
-          <div class="row between" style="margin-bottom:12px"><h2>Agendamentos de ${C.formatBR(ui.date)}</h2>${btn('share', 'Copiar resumo', '', 'small')}</div>
+        <div class="section-plain">
+          <div class="row between" style="margin-bottom:14px"><h2>Agendamentos de ${C.formatBR(ui.date)}</h2>${btn('share', 'Copiar resumo', '', 'small')}</div>
           ${old ? '<p class="muted">Datas com mais de 60 dias aparecem apenas no Relatório.</p>' : timeline(ui.date)}
-        </section>`;
+        </div>`;
       }
 
       function viewDamages() {
         const list = data.damages.filter(d => ui.damageFilter === 'todas' || d.status !== 'Resolvido')
           .sort((a, b) => b.date.localeCompare(a.date));
         const cls = { Pendente: 'bad', 'Em Reparo': 'warn', Resolvido: 'ok' };
-        return `<section class="card">
-          <div class="row between"><h2>Equipamentos com problema</h2>${btn('damage', '+ Registrar avaria', '', 'primary')}</div>
+        return `<div class="section-plain">
+          <div class="row between"><h2>Equipamentos com problema</h2>${btn('damage', 'Registrar avaria', '', 'primary')}</div>
           <div class="row" style="margin-bottom:8px"><select data-change="damage-filter" aria-label="Filtrar avarias">${option('abertas', 'Em aberto', ui.damageFilter)}${option('todas', 'Todas', ui.damageFilter)}</select></div>
           ${list.map(d => `<div class="item">
-            <div class="row"><span class="tag ${cls[d.status] || ''}">${e(d.status)}</span><b>${e(d.tag)}</b><span class="muted">${e(spaceById(d.spaceId).name)} • ${C.formatBR(d.date)}</span></div>
+            <div class="row"><span class="tag ${cls[d.status] || ''}">${e(d.status)}</span><b>${e(d.tag)}</b><span class="muted">${e(spaceById(d.spaceId).name)} em ${C.formatBR(d.date)}</span></div>
             <div style="margin-top:4px">${e(d.description)}</div>
-            <div class="muted">${e(C.EQUIPMENT[d.type] || d.type)}: ${e(d.qty)} • Gravidade ${e(d.severity)} • Registrado por ${e(d.reportedByName)}</div>
+            <div class="muted">${e(C.EQUIPMENT[d.type] || d.type)}: ${e(d.qty)} | Gravidade ${e(d.severity)} | Registrado por ${e(d.reportedByName)}</div>
             ${d.resolution ? `<div class="muted">Retorno da direção: ${e(d.resolution)}</div>` : ''}
             ${isAdmin() ? `<div style="margin-top:6px">${btn('damage-status', 'Atualizar situação', d.id, 'small')}</div>` : ''}
           </div>`).join('') || '<p class="muted" style="margin-top:12px">Nenhuma avaria neste filtro.</p>'}
-        </section>`;
+        </div>`;
       }
 
       function reportRows() {
@@ -1053,50 +1262,50 @@
         const summary = (title, list) => `<div><b>${title}</b>${list.map(([k, v]) => `<div class="item row between"><span>${e(k)}</span><b>${v}</b></div>`).join('') || '<p class="muted">Sem dados.</p>'}</div>`;
         const who = !isAdmin() ? me.name : ui.teacher === 'all' ? 'Todos os professores' : data.users.find(u => u.id === ui.teacher)?.name || '';
 
-        return `<section class="card no-print"><h2>Filtros do Relatório</h2><div class="grid">
+        return `<section class="section no-print"><h2>Filtros do Relatório</h2><div class="grid">
             <label>De<input type="date" data-change="from" value="${ui.from}"></label>
             <label>Até<input type="date" data-change="to" value="${ui.to}"></label>
             <label>Espaço${spaceFilter()}</label>
             ${isAdmin() ? `<label>Professor<select data-change="teacher">${option('all', 'Todos', ui.teacher)}${data.users.map(u => option(u.id, u.name, ui.teacher)).join('')}</select></label>` : ''}</div>
-            <div class="row">${btn('print', 'Imprimir / PDF', '', 'primary')}${btn('csv', 'Baixar planilha (CSV)')}</div></section>
-          <section class="card">
-            <div class="print"><h2>${e(settings().schoolName)} • Relatório Oficial de Uso</h2></div>
-            <h2>${e(who)} • ${C.formatBR(ui.from)} a ${C.formatBR(ui.to)}</h2>
+            <div class="row">${btn('print', 'Imprimir ou PDF', '', 'primary')}${btn('csv', 'Baixar planilha (CSV)')}</div></section>
+          <div class="section-plain">
+            <div class="print"><h2>${e(settings().schoolName)} - Relatório Oficial de Uso</h2></div>
+            <h2>${e(who)} (${C.formatBR(ui.from)} a ${C.formatBR(ui.to)})</h2>
             <div class="grid">
-              <div class="stat sky"><b>${rows.length}</b><span class="muted">usos / reservas</span></div>
-              <div class="stat ok"><b>${used}</b><span class="muted">com check-in</span></div>
-              <div class="stat bad"><b>${myDamages.length}</b><span class="muted">equipamentos danificados</span></div>
+              <div class="stat"><b>${rows.length}</b><span>usos ou reservas</span></div>
+              <div class="stat"><b>${used}</b><span>com check-in</span></div>
+              <div class="stat"><b>${myDamages.length}</b><span>equipamentos danificados</span></div>
             </div>
-          </section>
-          <section class="card"><div class="grid">${summary('Usos por espaço', count(b => spaceById(b.spaceId).name))}
-            ${summary(isAdmin() ? 'Usos por professor' : 'Usos por turma', count(b => (isAdmin() ? b.teacherName : b.className)))}</div></section>
-          <section class="card table">
+          </div>
+          <div class="section-plain"><div class="grid">${summary('Usos por espaço', count(b => spaceById(b.spaceId).name))}
+            ${summary(isAdmin() ? 'Usos por professor' : 'Usos por turma', count(b => (isAdmin() ? b.teacherName : b.className)))}</div></div>
+          <div class="section-plain table">
             <h2>Histórico Detalhado</h2>
-            <table><thead><tr><th>Data</th><th>Hora</th><th>Espaço</th><th>Aula / turma</th><th>Professor</th><th>Situação</th></tr></thead>
+            <table><thead><tr><th>Data</th><th>Hora</th><th>Espaço</th><th>Aula e turma</th><th>Professor</th><th>Situação</th></tr></thead>
             <tbody>${rows.map(b => `<tr><td>${C.formatBR(b.date)}</td><td>${e(b.start)}</td><td>${e(spaceById(b.spaceId).name)}${b.tabletQty ? ` (${e(b.tabletQty)} tablets)` : ''}</td>
               <td>${e(b.subject)} (${e(b.className)})</td><td>${e(b.teacherName)}</td><td>${e({ reservado: 'Reservado', em_uso: 'Em uso', concluido: 'Concluído' }[b.status])}</td></tr>`).join('')
               || '<tr><td colspan="6">Nenhuma reserva no período.</td></tr>'}</tbody></table>
-          </section>`;
+          </div>`;
       }
 
       function viewAdmin() {
         const order = { pendente: 0, admin: 1, professor: 2, inativo: 3 };
         const users = [...data.users].sort((a, b) => order[a.role] - order[b.role] || a.name.localeCompare(b.name, 'pt-BR'));
         const s = settings();
-        return `<section class="card"><h2>Pessoas (Professores e Direção)</h2>
+        return `<div class="section-plain"><h2>Pessoas (Professores e Direção)</h2>
           ${users.map(u => `<div class="item row between"><div><b>${e(u.name)}</b> ${u.role === 'pendente' ? '<span class="tag warn">Aguardando</span>' : ''}<div class="muted">${e(u.email)}</div></div>
-            ${C.roleOf(u, CFG.adminEmail) === 'admin' ? '<span class="tag info">Administrador</span>'
+            ${C.roleOf(u, CFG.adminEmail) === 'admin' ? '<span class="tag">Administrador</span>'
               : `<select data-change="role" data-id="${e(u.id)}" aria-label="Acesso de ${e(u.name)}" style="width:auto">
-              ${[['pendente', 'Aguardando'], ['professor', 'Professor liberado'], ['inativo', 'Bloqueado']].map(([r, l]) => option(r, l, C.roleOf(u, CFG.adminEmail))).join('')}</select>`}</div>`).join('')}</section>
-          <section class="card"><div class="row between"><h2>Espaços e inventário</h2>${btn('space-edit', '+ Novo espaço', '', 'small')}</div>
+              ${[['pendente', 'Aguardando'], ['professor', 'Professor liberado'], ['inativo', 'Bloqueado']].map(([r, l]) => option(r, l, C.roleOf(u, CFG.adminEmail))).join('')}</select>`}</div>`).join('')}</div>
+          <div class="section-plain"><div class="row between"><h2>Espaços e inventário</h2>${btn('space-edit', 'Novo espaço', '', 'small')}</div>
           ${spaces().map(sp => `<div class="item row between"><div><b>${e(sp.name)}</b> ${sp.blocked ? '<span class="tag bad">Interditado</span>' : ''}
-            <div class="muted">${Object.keys(sp.inventory || {}).filter(k => sp.inventory[k]).map(k => `${e(C.EQUIPMENT[k])}: ${C.available(sp, data.damages, k)}/${e(sp.inventory[k])}`).join(' • ')}</div></div>
+            <div class="muted">${Object.keys(sp.inventory || {}).filter(k => sp.inventory[k]).map(k => `${e(C.EQUIPMENT[k])}: ${C.available(sp, data.damages, k)}/${e(sp.inventory[k])}`).join(' | ')}</div></div>
             <div class="row">${btn('space-block', sp.blocked ? 'Liberar' : 'Interditar', sp.id, 'small')}${btn('space-edit', 'Editar quantidades', sp.id, 'small')}</div></div>`).join('')
-            || `<p class="muted">Comece cadastrando os espaços.</p>${btn('seed', 'Criar os 5 espaços padrão', '', 'primary')}`}</section>
-          <section class="card"><h2>Escola e calendário</h2>
-            <p class="muted">${e(s.schoolName)} • ${s.slots.length} horários • ${s.holidays.length} dias sem aula • reserva com até ${e(s.maxAdvanceDays)} dias</p>
+            || `<p class="muted">Comece cadastrando os espaços.</p>${btn('seed', 'Criar os 5 espaços padrão', '', 'primary')}`}</div>
+          <div class="section-plain"><h2>Escola e calendário</h2>
+            <p class="muted">${e(s.schoolName)} | ${s.slots.length} horários | ${s.holidays.length} dias sem aula | reserva com até ${e(s.maxAdvanceDays)} dias</p>
             <div class="row" style="margin-top:10px">${btn('settings', 'Editar configurações')}${btn('backup', 'Baixar cópia de segurança')}
-            ${store.mode === 'demo' ? btn('reset', 'Restaurar demonstração', '', 'danger') : ''}</div></section>`;
+            ${store.mode === 'demo' ? btn('reset', 'Restaurar demonstração', '', 'danger') : ''}</div></div>`;
       }
 
       function bookingForm(preset = {}) {
@@ -1117,7 +1326,7 @@
             ${isAdmin() ? `<label>Professor<select name="teacher">${teachers.map(t => option(t.id, t.name, me.id)).join('')}</select></label>` : ''}
             <label id="qty">Quantidade de tablets<input type="number" name="tabletQty" min="1" step="1"></label>
           </div>
-          <label>Atividade / observações<input name="notes" maxlength="200" placeholder="Ex.: Pesquisa orientada em duplas"></label>
+          <label>Atividade ou observações<input name="notes" maxlength="200" placeholder="Ex.: Pesquisa orientada em duplas"></label>
           <label>Repetir semanalmente<select name="weeks">${option('1', 'Não repetir', '1')}${[2, 4, 8, 12].map(n => option(String(n), `Por ${n} semanas`, '1')).join('')}</select></label>`,
         async v => {
           const space = spaceById(v.space);
@@ -1167,7 +1376,7 @@
             input.max = max;
             input.required = true;
             if (input.dataset.space !== space.id) { input.dataset.space = space.id; input.value = max; }
-            qty.firstChild.textContent = `Tablets p/ levar na sala (máximo ${max})`;
+            qty.firstChild.textContent = `Tablets para levar na sala (máximo ${max})`;
           }
           const slotObj = slots().find(x => x.id === form.slot.value);
           const problem = C.bookingProblem({
@@ -1300,10 +1509,10 @@
         const date = ui.tab === 'agenda' ? ui.date : C.today();
         const list = data.bookings.filter(b => b.date === date).sort((a, b) => a.start.localeCompare(b.start));
         const text = [
-          `*${settings().schoolName} • ${C.formatBR(date)}*`,
+          `*${settings().schoolName} (${C.formatBR(date)})*`,
           '',
           ...(list.length
-            ? list.map(b => `*${b.start}* ${spaceById(b.spaceId).name}: ${b.teacherName} (${b.className})${b.tabletQty ? ` • ${b.tabletQty} tablets` : ''}`)
+            ? list.map(b => `*${b.start}* ${spaceById(b.spaceId).name}: ${b.teacherName} (${b.className})${b.tabletQty ? ` - ${b.tabletQty} tablets` : ''}`)
             : ['Nenhuma reserva neste dia.'])
         ].join('\n');
         try {
@@ -1334,17 +1543,17 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Relatório • ${e(s.schoolName)}</title>
+  <title>Relatório - ${e(s.schoolName)}</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; color: #1B2E4B; padding: 28px; max-width: 900px; margin: 0 auto; }
-    .head { border-bottom: 2px solid #0099E5; padding-bottom: 12px; margin-bottom: 18px; }
-    .school { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #007AB8; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: #162238; padding: 28px; max-width: 900px; margin: 0 auto; }
+    .head { border-bottom: 2px solid #0088CC; padding-bottom: 12px; margin-bottom: 18px; }
+    .school { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #0088CC; }
     h1 { font-size: 20px; margin: 4px 0; }
-    .meta { font-size: 13px; color: #5F6F85; }
+    .meta { font-size: 13px; color: #5A677D; }
     .stats { display: flex; gap: 12px; margin-bottom: 18px; }
     .stat { flex: 1; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 14px; }
     .stat b { font-size: 22px; display: block; }
-    .stat span { font-size: 12px; color: #5F6F85; }
+    .stat span { font-size: 12px; color: #5A677D; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { border: 1px solid #CBD5E1; padding: 7px 8px; text-align: left; }
     th { background: #F1F5F9; font-weight: 700; }
@@ -1354,22 +1563,22 @@
   </style>
 </head>
 <body>
-  <div class="no-print" style="background:#E8F5FD;padding:10px 14px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
+  <div class="no-print" style="background:#EFF2F6;padding:10px 14px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
     <span style="font-size:13px;font-weight:600">Pronto para imprimir ou salvar em PDF.</span>
-    <button onclick="window.print()" style="background:#007AB8;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">Imprimir / Salvar PDF</button>
+    <button onclick="window.print()" style="background:#0088CC;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">Imprimir ou Salvar PDF</button>
   </div>
   <div class="head">
     <div class="school">${e(s.schoolName)}</div>
     <h1>Relatório Individual de Uso e Equipamentos</h1>
-    <div class="meta">Docente/Filtro: <b>${e(who)}</b> • Período: ${C.formatBR(ui.from)} a ${C.formatBR(ui.to)} • Emitido em ${C.formatBR(C.today())}</div>
+    <div class="meta">Docente/Filtro: <b>${e(who)}</b> | Período: ${C.formatBR(ui.from)} a ${C.formatBR(ui.to)} | Emitido em ${C.formatBR(C.today())}</div>
   </div>
   <div class="stats">
-    <div class="stat"><b>${rows.length}</b><span>Usos / reservas no período</span></div>
+    <div class="stat"><b>${rows.length}</b><span>Usos ou reservas no período</span></div>
     <div class="stat"><b>${used}</b><span>Com check-in confirmado</span></div>
-    <div class="stat"><b>${myDamages.length}</b><span>Ocorrências / avarias vinculadas</span></div>
+    <div class="stat"><b>${myDamages.length}</b><span>Ocorrências ou avarias vinculadas</span></div>
   </div>
   <table>
-    <thead><tr><th>Data</th><th>Horário</th><th>Espaço / Kit</th><th>Disciplina e Turma</th><th>Professor</th><th>Situação</th></tr></thead>
+    <thead><tr><th>Data</th><th>Horário</th><th>Espaço ou Kit</th><th>Disciplina e Turma</th><th>Professor</th><th>Situação</th></tr></thead>
     <tbody>
       ${rows.map(b => `<tr>
         <td>${C.formatBR(b.date)}</td>
@@ -1383,9 +1592,9 @@
   </table>
   <div class="sign">
     <div>Assinatura do(a) Professor(a)</div>
-    <div>Visto da Direção / Coordenação</div>
+    <div>Visto da Direção ou Coordenação</div>
   </div>
-  <div style="margin-top:24px;text-align:center;font-size:11px;color:#64748B">Site desenvolvido por Kaio Daniel de Souza da Costa</div>
+  <div style="margin-top:24px;text-align:center;font-size:11px;color:#5A677D">Site desenvolvido por Kaio Daniel de Souza da Costa</div>
   <script>setTimeout(() => { try { window.print(); } catch(e) {} }, 300);<\/script>
 </body>
 </html>`;
@@ -1395,7 +1604,7 @@
           win.document.open();
           win.document.write(html);
           win.document.close();
-          toast('Relatório aberto para impressão / PDF.', 'ok');
+          toast('Relatório aberto para impressão ou PDF.', 'ok');
         } else {
           download(`relatorio_${who.toLowerCase().replace(/\s+/g, '_')}_${ui.from}.html`, html, 'text/html;charset=utf-8');
           toast('Relatório baixado! Abra o arquivo para imprimir ou salvar em PDF.', 'ok');
@@ -1415,7 +1624,7 @@
         cancel: el => {
           const b = byId('bookings', el.dataset.id);
           if (!b) return;
-          confirmDialog('Cancelar reserva?', `${spaceById(b.spaceId).name}, ${C.formatBR(b.date)} às ${b.start} • ${b.className} (${b.teacherName}).`,
+          confirmDialog('Cancelar reserva?', `${spaceById(b.spaceId).name}, ${C.formatBR(b.date)} às ${b.start} (${b.className} - ${b.teacherName}).`,
             async () => { await store.remove('bookings', b.id); toast('Reserva cancelada.'); }, 'Cancelar reserva');
         },
         checkin: el => store.put('bookings', el.dataset.id, { status: 'em_uso' }).then(() => toast('Check-in feito.', 'ok')).catch(fail),
@@ -1424,7 +1633,7 @@
         'damage-status': el => {
           const d = byId('damages', el.dataset.id);
           openDialog('Situação da avaria', `<label>Situação<select name="status">${['Pendente', 'Em Reparo', 'Resolvido'].map(x => option(x, x, d.status)).join('')}</select></label>
-            <label>Retorno / providência<input name="resolution" maxlength="200" value="${e(d.resolution)}"></label>`,
+            <label>Retorno ou providência<input name="resolution" maxlength="200" value="${e(d.resolution)}"></label>`,
             v => store.put('damages', d.id, v));
         },
         day: el => { ui.date = el.dataset.id; render(); },
